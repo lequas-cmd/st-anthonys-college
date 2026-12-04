@@ -1,0 +1,170 @@
+/* =============================================================================
+   Student sidebar — Stitch light theme (scoped to .sdv-dashboard)
+   Restyles the existing .sdv-* sidebar to match the Admin/Teacher Stitch
+   visual language. Selectors are qualified with the .sdv-sidebar ancestor so
+   they win over the legacy dark redesign rules regardless of import order.
+   Layout/behavior (sticky, mobile drawer) is preserved.
+   ============================================================================= */
+
+.sdv-dashboard aside.sdv-sidebar {
+  width: 18rem;
+  flex: 0 0 18rem;
+  background: #f7f3ed;
+  color: #504442;
+  border-right: 1px solid rgba(211, 195, 192, 0.3);
+  box-shadow: 0 1px 8px rgba(43, 27, 23, 0.06);
+  scrollbar-color: rgba(62, 39, 35, 0.15) transparent;
+}
+
+/* ---- brand header ---- */
+.sdv-dashboard .sdv-sidebar .sdv-sidebar-header {
+  padding: 1.5rem 1rem;
+  border-bottom: 1px solid rgba(211, 195, 192, 0.2);
+}
+.sdv-dashboard .sdv-sidebar .sdv-brand { gap: 0.5rem; }
+.sdv-dashboard .sdv-sidebar .sdv-brand-text strong {
+  color: #271310;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sdv-dashboard .sdv-sidebar .sdv-brand-text span {
+  margin-top: 1px;
+  color: #994626;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* ---- navigation ---- */
+.sdv-dashboard .sdv-sidebar .sdv-nav-section {
+  padding: 0.5rem 1rem 1rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-group { margin-bottom: 0.125rem; }
+.sdv-dashboard .sdv-sidebar .sdv-nav-label {
+  padding: 0.75rem 0.5rem 0.25rem;
+  color: rgba(80, 68, 66, 0.85);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-items { gap: 0.125rem; }
+.sdv-dashboard .sdv-sidebar .sdv-nav-item {
+  height: auto;
+  min-height: 0;
+  padding: 0.5rem;
+  gap: 0.5rem;
+  border-radius: 0.25rem;
+  color: #504442;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-item:hover {
+  background: #ebe8e2;
+  color: #1c1c18;
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-item.active {
+  background: #3e2723;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(43, 27, 23, 0.12);
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-icon { width: 20px; }
+.sdv-dashboard .sdv-sidebar .sdv-nav-icon svg { width: 20px; height: 20px; }
+.sdv-dashboard .sdv-sidebar .sdv-nav-label-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-badge {
+  background: #3e2723;
+  color: #fff;
+}
+.sdv-dashboard .sdv-sidebar .sdv-nav-item.active .sdv-nav-badge {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ---- footer / profile ---- */
+.sdv-dashboard .sdv-sidebar .sdv-sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  gap: 0;
+  background: #f7f3ed;
+  border-top: 1px solid rgba(211, 195, 192, 0.2);
+}
+.sdv-dashboard .sdv-sidebar .sdv-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.sdv-dashboard .sdv-sidebar .sdv-profile-who {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.sdv-dashboard .sdv-sidebar .sdv-profile-av {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 999px;
+  background: #3e2723;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.sdv-dashboard .sdv-sidebar .sdv-profile-min {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.sdv-dashboard .sdv-sidebar .sdv-profile-nm {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1c1c18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sdv-dashboard .sdv-sidebar .sdv-profile-rl {
+  font-size: 0.6875rem;
+  color: #504442;
+  white-space: nowrap;
+}
+.sdv-dashboard .sdv-sidebar .sdv-logout-btn {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0.25rem;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #504442;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sdv-dashboard .sdv-sidebar .sdv-logout-btn:hover {
+  background: transparent;
+  border-color: transparent;
+  color: #994626;
+}
+
+/* ---- mobile drawer close button (light theme) ---- */
+.sdv-dashboard .sdv-sidebar .sdv-sidebar-close {
+  border-color: rgba(62, 39, 35, 0.15);
+  background: rgba(62, 39, 35, 0.05);
+  color: #3e2723;
+}

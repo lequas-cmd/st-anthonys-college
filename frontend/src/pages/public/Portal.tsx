@@ -11,6 +11,9 @@ import {
   Phone,
 } from 'lucide-react'
 import { apiRequest } from '../../services/api'
+import collegeLogo from '../../assets/images/college-logo.png'
+import churchLogo from '../../assets/images/church-logo.png'
+import crsLogo from '../../assets/images/crs-logo.png'
 import '../../styles/portal.css'
 
 type LoginResponse = {
@@ -53,6 +56,14 @@ export default function Portal() {
   const [showPassword, setShowPassword] = React.useState(false)
   const [error, setError] = React.useState('')
   const [loading, setLoading] = React.useState(false)
+
+  // Portal-only 90% scale on the root font size (rem-based).
+  // Reverts automatically when leaving the page.
+  React.useEffect(() => {
+    const root = document.documentElement
+    root.classList.add('portal-scale-90')
+    return () => root.classList.remove('portal-scale-90')
+  }, [])
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -113,7 +124,7 @@ export default function Portal() {
         <div className="portal-topbar-inner">
           <Link to="/" className="portal-topbar-brand">
                 <span className="portal-topbar-logo" aria-hidden="true">
-                  <img src="/images/college-logo.png" alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
+                  <img src={collegeLogo} alt="" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
                 </span>
                 <span className="portal-topbar-name">Saint Anthony's TVET College</span>
           </Link>
@@ -165,12 +176,12 @@ export default function Portal() {
               <p className="portal-partners-label">Supported by</p>
               <div className="portal-partners-logos">
                 <div className="portal-partner-badge">
-                  <img src="/images/church-logo.png" alt="Ethiopian Catholic Church" onError={(e) => { (e.target as HTMLImageElement).style.display='none' }} />
+                  <img src={churchLogo} alt="Ethiopian Catholic Church" onError={(e) => { (e.target as HTMLImageElement).style.display='none' }} />
                   <span>Ethiopian Catholic Church</span>
                 </div>
                 <div className="portal-partner-divider" aria-hidden="true" />
                 <div className="portal-partner-badge">
-                  <img src="/images/crs-logo.png" alt="Catholic Relief Services" onError={(e) => { (e.target as HTMLImageElement).style.display='none' }} />
+                  <img src={crsLogo} alt="Catholic Relief Services" onError={(e) => { (e.target as HTMLImageElement).style.display='none' }} />
                   <span>Catholic Relief Services</span>
                 </div>
               </div>
@@ -198,7 +209,7 @@ export default function Portal() {
           {/* Background image overlay */}
           <div className="portal-left-bg" aria-hidden="true">
             <img
-              src="/images/campus-hero.jpg"
+              src="/images/campus/hero.jpg"
               alt=""
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
             />

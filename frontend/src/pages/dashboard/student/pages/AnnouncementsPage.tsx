@@ -1,10 +1,12 @@
+// =============================================================================
+// Saint Anthony's – Student Dashboard v2 Announcements Page
+// Uses dashboard-v2 CSS system (sv-* classes). Preserves all API calls and data logic.
+// =============================================================================
+
 import React, { useEffect, useState } from "react";
-import "../../../../styles/dashboard/shared.css";
-import "../../../../styles/dashboard/student.css";
 import { apiRequest } from "../../../../services/api";
 import SkeletonLoader from "../../../../components/SkeletonLoader";
-import { StudentAnnouncementsResponse, StudentAnnouncement, formatDate, scopeLabel } from "../utils/studentPortal";
-
+import { StudentAnnouncementsResponse, StudentAnnouncement, formatDate, scopeLabel } from "../../student/utils/studentPortal";
 type Props = {
   studentId: number;
   studentName: string;
@@ -54,42 +56,42 @@ export default function AnnouncementsPage({ studentId, studentName }: Props) {
   };
 
   if (loading) return <SkeletonLoader />;
-  if (error) return <div className="sa-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
+  if (error) return <div className="sv-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
 
   return (
     <>
-      <section className="sa-card" aria-labelledby="overview-h">
-        <div className="sa-card-heading">
+      <section className="sv-card" aria-labelledby="overview-h">
+        <div className="sv-card-heading">
           <div>
             <h3 id="overview-h">Announcements</h3>
             <p>
               College, department and class notices. Unread items are marked — open one to mark it as read.
-              {unreadCount > 0 ? <span className="sa-badge terracotta">{unreadCount} unread</span> : null}
+              {unreadCount > 0 ? <span className="sv-badge terracotta">{unreadCount} unread</span> : null}
             </p>
           </div>
         </div>
 
         {announcements.length === 0 ? (
-          <p className="sa-st-empty">No announcements have been published yet.</p>
+          <p className="sv-empty">No announcements have been published yet.</p>
         ) : (
-          <div className="sa-st-stack">
+          <div className="sv-st-stack">
             {announcements.map((notice) => (
               <article
                 key={notice.id}
-                className={`sa-notice-card${notice.is_unread === false ? " is-read" : " is-unread"}`}
+                className={`sv-notice-card${notice.is_unread === false ? " is-read" : " is-unread"}`}
                 onClick={() => !notice.is_read && markRead(notice.id)}
                 role="button"
                 tabIndex={0}
               >
-                <div className="sa-notice-dot" aria-hidden="true">{notice.is_read ? "✓" : "•"}</div>
-                <div className="sa-notice-info">
+                <div className="sv-notice-dot" aria-hidden="true">{notice.is_read ? "✓" : "•"}</div>
+                <div className="sv-notice-info">
                   <span className="notice-title">{notice.title}</span>
                   <span className="notice-body">{notice.body}</span>
                   <span className="notice-meta">
                     {formatDate(notice.published_at)} · {scopeLabel(notice.scope)}
                   </span>
                 </div>
-                <span className={`sa-badge ${notice.is_read ? "success" : "info"}`}>
+                <span className={`sv-badge ${notice.is_read ? "success" : "info"}`}>
                   {notice.is_read ? "Read" : "Unread"}
                 </span>
               </article>

@@ -1,0 +1,735 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary-fixed-dim": "#feb956",
+            "on-secondary-fixed-variant": "#7a2f10",
+            "on-primary-fixed": "#2b1613",
+            "surface-container": "#f1ede7",
+            "primary-fixed-dim": "#e3beb8",
+            "on-secondary-container": "#762c0d",
+            "primary": "#271310",
+            "surface-container-high": "#ebe8e2",
+            "secondary": "#994626",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#c68829",
+            "secondary-fixed-dim": "#ffb59b",
+            "on-tertiary-fixed-variant": "#633f00",
+            "on-primary-fixed-variant": "#5b403c",
+            "outline": "#827472",
+            "on-secondary-fixed": "#380d00",
+            "primary-fixed": "#ffdad4",
+            "error": "#ba1a1a",
+            "surface-bright": "#fdf9f3",
+            "surface-variant": "#e6e2dc",
+            "on-surface-variant": "#504442",
+            "secondary-fixed": "#ffdbcf",
+            "tertiary-fixed": "#ffddb4",
+            "background": "#fdf9f3",
+            "surface-container-low": "#f7f3ed",
+            "tertiary-container": "#412800",
+            "on-error-container": "#93000a",
+            "on-surface": "#1c1c18",
+            "on-tertiary-fixed": "#291800",
+            "inverse-on-surface": "#f4f0ea",
+            "surface": "#fdf9f3",
+            "on-primary": "#ffffff",
+            "surface-tint": "#745853",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "outline-variant": "#d3c3c0",
+            "secondary-container": "#ff956e",
+            "inverse-surface": "#31302d",
+            "tertiary": "#261500",
+            "on-background": "#1c1c18",
+            "surface-container-highest": "#e6e2dc",
+            "primary-container": "#3e2723",
+            "inverse-primary": "#e3beb8",
+            "error-container": "#ffdad6",
+            "surface-dim": "#dddad4",
+            "on-error": "#ffffff",
+            "on-primary-container": "#ae8d87"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-sm": "0.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "gutter-lg": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "gutter-sm": "1rem",
+            "margin-lg": "3rem",
+            "margin-sm": "1rem",
+            "space-lg": "1.5rem"
+          },
+          fontFamily: {
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Newsreader"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-lg": ["Newsreader"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "display-mobile": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "title-sm": ["Inter"],
+            "headline-md": ["Newsreader"],
+            "display": ["Newsreader"]
+          },
+          fontSize: {
+            "title-md": ["1rem", { lineHeight: "1.5rem", letterSpacing: "0.01em", fontWeight: "600" }],
+            "body-sm": ["0.875rem", { lineHeight: "1.4rem", fontWeight: "400" }],
+            "headline-sm": ["1.375rem", { lineHeight: "1.75rem", fontWeight: "600" }],
+            "label-md": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.04em", fontWeight: "600" }],
+            "label-lg": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.02em", fontWeight: "500" }],
+            "label-sm": ["0.6875rem", { lineHeight: "0.875rem", letterSpacing: "0.05em", fontWeight: "600" }],
+            "title-lg": ["1.125rem", { lineHeight: "1.5rem", fontWeight: "600" }],
+            "body-lg": ["1.125rem", { lineHeight: "1.75rem", fontWeight: "400" }],
+            "body-md": ["1rem", { lineHeight: "1.6rem", fontWeight: "400" }],
+            "display-mobile": ["2.25rem", { lineHeight: "2.75rem", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "headline-lg-mobile": ["1.75rem", { lineHeight: "2.25rem", fontWeight: "600" }],
+            "headline-lg": ["2.5rem", { lineHeight: "3rem", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "title-sm": ["0.875rem", { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "600" }],
+            "headline-md": ["1.75rem", { lineHeight: "2.25rem", fontWeight: "600" }],
+            "display": ["3.5rem", { lineHeight: "4rem", letterSpacing: "-0.02em", fontWeight: "500" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface antialiased">
+<!-- Left Shell Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(43,27,23,0.06)]">
+<div class="flex flex-col flex-1 overflow-y-auto px-space-md pt-space-lg">
+<!-- Brand Identity -->
+<div class="flex items-center gap-space-sm px-space-sm pb-space-lg">
+<div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center text-on-primary font-headline-sm text-headline-sm shadow-sm">
+          ST
+        </div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-title-md text-primary leading-tight">St. Anthony's</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">TVET College Ethiopia</span>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex flex-col gap-space-xs mt-space-sm">
+<div class="px-space-sm pt-space-sm pb-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Institutional Registry</div>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="overview" href="#">Overview</a>
+<a aria-current="page" class="flex items-center px-space-sm py-space-xs rounded transition-colors bg-primary-container text-on-primary font-semibold" data-path="students" href="#">Students &amp; Admissions</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="staff-and-faculty" href="#">Staff &amp; Faculty</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="academic-programs" href="#">Academic Programs</a>
+<div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Operations &amp; Instruction</div>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="classes-and-enrollment" href="#">Classes &amp; Enrollment</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="attendance" href="#">Attendance</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="examinations-and-marks" href="#">Examinations &amp; Marks</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="timetable-and-rooms" href="#">Timetable &amp; Rooms</a>
+<div class="px-space-sm pt-space-md pb-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Governance</div>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="announcements" href="#">Announcements</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="reports-and-exports" href="#">Reports &amp; Exports</a>
+<a class="flex items-center px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-title-sm text-title-sm" data-path="settings" href="#">Settings</a>
+</nav>
+</div>
+<!-- Admin Account Badge & Affiliation Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm border-t border-outline-variant/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-sm text-title-sm text-on-surface leading-tight">Ato Bekele T.</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Administrator</span>
+</div>
+</div>
+<a class="p-space-xs text-on-surface-variant hover:text-secondary transition-colors" data-path="logout" href="#" title="Sign Out">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+</a>
+</div>
+<div class="font-label-sm text-label-sm text-outline flex items-center justify-between pt-space-xs border-t border-outline-variant/20">
+<span>CRS &amp; ECS Partnered</span>
+<span>v2.4</span>
+</div>
+</div>
+</aside>
+<!-- Main View Container -->
+<div class="pl-72">
+<!-- Top Bar -->
+<header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(43,27,23,0.04)] z-40 flex items-center justify-between px-space-lg border-b border-outline-variant/30">
+<div class="flex items-center gap-space-md">
+<span class="font-label-md text-label-md px-space-sm py-space-xs bg-surface-container-high text-on-surface-variant rounded font-medium">
+          Academic Year 2024/25 • Semester I
+        </span>
+</div>
+<div class="flex items-center gap-space-md">
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+<span class="font-body-sm text-body-sm hidden sm:inline">Quick Find</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface relative p-space-xs transition-colors">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="w-full pt-16 bg-surface px-space-lg py-space-lg min-h-screen">
+<div class="flex flex-col w-full">
+<!-- Top Level Admin Breadcrumb & Action Banner -->
+<div class="flex flex-col gap-space-sm pb-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider mb-space-xs">
+<span>Institutional Registry</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary font-semibold">Trainee Records</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-serif">Students</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Manage student records, vocational tracking, and academic enrollment.</p>
+</div>
+<!-- Global Search & Register Action -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<div class="relative min-w-[280px] lg:min-w-[340px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-body-sm pl-9 pr-14 py-2 rounded border border-outline-variant/30 shadow-sm focus:outline-none focus:ring-1 focus:ring-secondary placeholder:text-outline-variant" placeholder="Global search across all departments..." type="text">
+<kbd class="absolute right-2.5 top-1/2 -translate-y-1/2 bg-surface-container text-on-surface-variant font-label-sm text-label-sm px-1.5 py-0.5 rounded shadow-sm">Ctrl+K</kbd>
+</div>
+<button class="flex items-center gap-space-xs bg-primary-container text-on-primary px-space-md py-2 rounded font-label-lg text-label-lg shadow-sm hover:opacity-95 transition-opacity" id="open-register-btn" onclick="openDetailModal()">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Register Student</span>
+</button>
+</div>
+</div>
+<!-- Three Summary KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md pt-space-md">
+<!-- Card 1: Total Students -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant/30 shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Students</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-md text-headline-md text-primary font-semibold font-serif">684</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">+14 this semester</span>
+</div>
+<span class="font-body-sm text-label-sm text-outline mt-0.5">Regular TVET Programs</span>
+</div>
+<div class="w-11 h-11 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+</div>
+<!-- Card 2: Total Departments -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant/30 shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Departments</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-md text-headline-md text-primary font-semibold font-serif">8</span>
+<span class="font-label-sm text-label-sm text-outline font-medium">Active faculties</span>
+</div>
+<span class="font-body-sm text-label-sm text-outline mt-0.5">CRS &amp; ECS Co-Sponsored</span>
+</div>
+<div class="w-11 h-11 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">precision_manufacturing</span>
+</div>
+</div>
+<!-- Card 3: Total Classes -->
+<div class="bg-surface-container-lowest p-space-md rounded border border-outline-variant/30 shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">Total Classes</span>
+<div class="flex items-baseline gap-space-xs mt-1">
+<span class="font-headline-md text-headline-md text-primary font-semibold font-serif">24</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">100% capacity</span>
+</div>
+<span class="font-body-sm text-label-sm text-outline mt-0.5">Levels I through IV</span>
+</div>
+<div class="w-11 h-11 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">meeting_room</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Two-Column Explorer Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT COLUMN: Academic Hierarchy Browser -->
+<div class="lg:col-span-4 xl:col-span-3 bg-surface-container-lowest rounded border border-outline-variant/30 shadow-sm overflow-hidden flex flex-col">
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm border-b border-outline-variant/20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">account_tree</span>
+<span class="font-title-sm text-title-sm text-primary uppercase tracking-wider font-semibold">Departments</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-1.5 py-0.5 rounded font-medium">8 Depts</span>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px]">filter_list</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-sm text-label-md pl-8 pr-3 py-1.5 rounded border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-secondary placeholder:text-outline-variant" placeholder="Filter depts or classes..." type="text">
+</div>
+</div>
+<!-- Hierarchy Tree Navigation -->
+<div class="p-space-sm flex flex-col gap-space-xs overflow-y-auto max-h-[620px]">
+<!-- Automotive Tech (Expanded) -->
+<div class="flex flex-col bg-surface-container-low/60 rounded p-1 border border-outline-variant/20">
+<button class="flex items-center justify-between w-full px-2 py-1.5 text-left rounded hover:bg-surface-container transition-colors group">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-primary text-[18px]">arrow_drop_down</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">directions_car</span>
+<span class="font-title-sm text-title-sm text-primary truncate font-semibold">Automotive Technology</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0 bg-surface-container px-1.5 py-0.5 rounded font-medium">218</span>
+</button>
+<!-- Children Levels -->
+<div class="pl-6 pr-1 pt-1 flex flex-col gap-1">
+<!-- Level I Collapsed -->
+<button class="flex items-center justify-between w-full px-2 py-1 rounded text-left hover:bg-surface-container text-on-surface-variant transition-colors">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">arrow_right</span>
+<span class="font-label-md text-label-md">Level I (Cert)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">70</span>
+</button>
+<!-- Level II Expanded -->
+<div class="flex flex-col bg-surface-container-lowest rounded p-1 border border-outline-variant/20">
+<div class="flex items-center justify-between px-2 py-1 text-on-surface">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">arrow_drop_down</span>
+<span class="font-title-sm text-label-md text-primary font-semibold">Level II (Cert)</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">62</span>
+</div>
+<!-- Classes -->
+<div class="pl-4 pr-1 py-1 flex flex-col gap-1">
+<!-- Active Section II-A -->
+<button class="flex items-center justify-between w-full px-2.5 py-1.5 rounded bg-primary-container text-on-primary shadow-sm text-left">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">check_circle</span>
+<span class="font-title-sm text-title-sm truncate font-medium">Section II-A</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary text-tertiary-fixed px-1.5 py-0.5 rounded font-semibold">32</span>
+</button>
+<button class="flex items-center justify-between w-full px-2.5 py-1.5 rounded hover:bg-surface-container text-on-surface text-left transition-colors">
+<div class="flex items-center gap-1.5 truncate">
+<span class="material-symbols-outlined text-[16px] text-outline">radio_button_unchecked</span>
+<span class="font-body-sm text-label-md truncate">Section II-B</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">30</span>
+</button>
+</div>
+</div>
+<!-- Level III Collapsed -->
+<button class="flex items-center justify-between w-full px-2 py-1 rounded text-left hover:bg-surface-container text-on-surface-variant transition-colors">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">arrow_right</span>
+<span class="font-label-md text-label-md">Level III (Dip)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">86</span>
+</button>
+<!-- Level IV Collapsed -->
+<button class="flex items-center justify-between w-full px-2 py-1 rounded text-left hover:bg-surface-container text-on-surface-variant transition-colors">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">arrow_right</span>
+<span class="font-label-md text-label-md">Level IV (Adv Dip)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">0</span>
+</button>
+</div>
+</div>
+<!-- Electrical Installation (Collapsed) -->
+<button class="flex items-center justify-between w-full px-2.5 py-2 text-left rounded hover:bg-surface-container transition-colors text-on-surface">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_right</span>
+<span class="material-symbols-outlined text-outline text-[18px]">bolt</span>
+<span class="font-body-md text-title-sm truncate font-medium">Electrical Installation</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded font-medium">194</span>
+</button>
+<!-- General Metal Fabrication (Collapsed) -->
+<button class="flex items-center justify-between w-full px-2.5 py-2 text-left rounded hover:bg-surface-container transition-colors text-on-surface">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_right</span>
+<span class="material-symbols-outlined text-outline text-[18px]">handyman</span>
+<span class="font-body-md text-title-sm truncate font-medium">General Metal Fabrication</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded font-medium">112</span>
+</button>
+<!-- Building & Carpentry (Collapsed) -->
+<button class="flex items-center justify-between w-full px-2.5 py-2 text-left rounded hover:bg-surface-container transition-colors text-on-surface">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_right</span>
+<span class="material-symbols-outlined text-outline text-[18px]">foundation</span>
+<span class="font-body-md text-title-sm truncate font-medium">Building &amp; Carpentry</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded font-medium">86</span>
+</button>
+<!-- ICT & Informatics (Collapsed) -->
+<button class="flex items-center justify-between w-full px-2.5 py-2 text-left rounded hover:bg-surface-container transition-colors text-on-surface">
+<div class="flex items-center gap-2 truncate">
+<span class="material-symbols-outlined text-outline text-[18px]">arrow_right</span>
+<span class="material-symbols-outlined text-outline text-[18px]">computer</span>
+<span class="font-body-md text-title-sm truncate font-medium">ICT &amp; Informatics</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded font-medium">74</span>
+</button>
+</div>
+<!-- Quick Registry Summary in Drawer -->
+<div class="p-space-md bg-surface-container-low text-on-surface-variant text-label-sm font-label-sm flex items-center justify-between mt-auto border-t border-outline-variant/20">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span>
+                Federal MoLS Standard
+              </span>
+<span class="font-semibold text-primary">2024/25 Reg.</span>
+</div>
+</div>
+<!-- RIGHT COLUMN: Student Directory Roster for Section II-A -->
+<div class="lg:col-span-8 xl:col-span-9 bg-surface-container-lowest rounded border border-outline-variant/30 shadow-sm flex flex-col overflow-hidden">
+<!-- Section Context Header -->
+<div class="p-space-md bg-surface-container-low flex flex-col gap-space-sm border-b border-outline-variant/20">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-primary font-semibold">Automotive Technology</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Level II (Vocational Cert)</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary font-semibold bg-surface px-2 py-0.5 rounded border border-outline-variant/20 shadow-sm">Section II-A</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-1 rounded bg-surface text-primary font-label-sm text-label-sm border border-outline-variant/30 shadow-sm hover:bg-surface-container transition-colors" title="Export Section Roster">
+<span class="material-symbols-outlined text-[16px] text-secondary">download</span>
+<span>Export Roster</span>
+</button>
+<button class="flex items-center gap-1 px-space-sm py-1 rounded bg-surface text-primary font-label-sm text-label-sm border border-outline-variant/30 shadow-sm hover:bg-surface-container transition-colors" title="Print Class Attendance Sheet">
+<span class="material-symbols-outlined text-[16px]">print</span>
+<span>Print Sheet</span>
+</button>
+</div>
+</div>
+<!-- Section Metadata Badge Ribbon -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-highest text-primary font-title-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">groups</span>
+<span>32 Enrolled Trainees</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface text-on-surface-variant font-body-sm text-label-sm border border-outline-variant/20 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">badge</span>
+<span>Advisor: <strong class="text-on-surface font-semibold">Inst. Tadesse W.</strong></span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface text-on-surface-variant font-body-sm text-label-sm border border-outline-variant/20 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">home_repair_service</span>
+<span>Location: <strong class="text-on-surface font-semibold">Workshop Bay 2</strong></span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface text-on-surface-variant font-body-sm text-label-sm border border-outline-variant/20 shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+<span>Morning Cohort (08:30–12:30)</span>
+</div>
+</div>
+</div>
+<!-- Class Controls Filter Bar -->
+<div class="p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-sm bg-surface-container-lowest border-b border-outline-variant/20">
+<div class="relative flex-1 max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
+<input class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm pl-8 pr-3 py-1.5 rounded border border-outline-variant/30 focus:outline-none focus:ring-1 focus:ring-secondary placeholder:text-outline" placeholder="Search trainee name or ID in II-A..." type="text">
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Status Filter -->
+<div class="flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Status:</span>
+<select class="bg-transparent font-title-sm text-label-sm text-primary focus:outline-none cursor-pointer">
+<option>All Statuses (32)</option>
+<option selected="">Active (30)</option>
+<option>On Leave (1)</option>
+<option>Suspended (1)</option>
+</select>
+</div>
+<!-- Gender Filter -->
+<div class="flex items-center gap-1.5 bg-surface-container-low px-2.5 py-1 rounded border border-outline-variant/20">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Gender:</span>
+<select class="bg-transparent font-title-sm text-label-sm text-primary focus:outline-none cursor-pointer">
+<option selected="">All Trainees</option>
+<option>Male (22)</option>
+<option>Female (10)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Students Table -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse" style="min-width: 780px;">
+<thead>
+<tr class="bg-surface-container-low text-on-surface font-label-md text-label-md uppercase tracking-wider border-b border-outline-variant/20">
+<th class="py-3 px-space-md">Student ID</th>
+<th class="py-3 px-space-md" style="min-width: 240px; white-space: nowrap;">Trainee Name</th>
+<th class="py-3 px-space-md">Gender</th>
+<th class="py-3 px-space-md">Status</th>
+<th class="py-3 px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high text-body-sm font-body-sm">
+<!-- Row 1: Selamawit Bethlehem Haile -->
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-low/40 cursor-pointer group">
+<td class="py-3.5 px-space-md font-mono text-label-md text-primary font-semibold">SATVC-2023-0142</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-[12px] font-semibold font-serif">
+                          SB
+                        </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-primary font-semibold group-hover:text-secondary transition-colors" style="white-space: nowrap;">Selamawit Bethlehem Haile</span>
+<span class="font-label-sm text-label-sm text-outline">Kirkos Sub-City, AA</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Female</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary rounded hover:bg-surface-container transition-colors" title="Edit Student">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Dawit Yohannes -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-3.5 px-space-md font-mono text-label-md text-primary font-semibold">SATVC-2023-0188</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-[12px] font-semibold font-serif">
+                          DY
+                        </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-primary font-semibold group-hover:text-secondary transition-colors" style="white-space: nowrap;">Dawit Yohannes</span>
+<span class="font-label-sm text-label-sm text-outline">Bole Sub-City, AA</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Male</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary rounded hover:bg-surface-container transition-colors" title="Edit Student">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Tigist Alemu -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-3.5 px-space-md font-mono text-label-md text-primary font-semibold">SATVC-2023-0205</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-[12px] font-semibold font-serif">
+                          TA
+                        </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-primary font-semibold group-hover:text-secondary transition-colors" style="white-space: nowrap;">Tigist Alemu</span>
+<span class="font-label-sm text-label-sm text-outline">Arada Sub-City, AA</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Female</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary rounded hover:bg-surface-container transition-colors" title="Edit Student">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Henok Tadesse (On Leave) -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-3.5 px-space-md font-mono text-label-md text-primary font-semibold">SATVC-2023-0310</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high text-on-surface flex items-center justify-center font-headline-sm text-[12px] font-semibold font-serif">
+                          HT
+                        </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-primary font-semibold group-hover:text-secondary transition-colors" style="white-space: nowrap;">Henok Tadesse</span>
+<span class="font-label-sm text-label-sm text-outline">Nifas Silk, AA</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Male</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed"></span>
+                        On Leave
+                      </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary rounded hover:bg-surface-container transition-colors" title="Edit Student">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Meron Kassa -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-3.5 px-space-md font-mono text-label-md text-primary font-semibold">SATVC-2023-0344</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-[12px] font-semibold font-serif">
+                          MK
+                        </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-primary font-semibold group-hover:text-secondary transition-colors" style="white-space: nowrap;">Meron Kassa</span>
+<span class="font-label-sm text-label-sm text-outline">Gullele Sub-City, AA</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Female</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary rounded hover:bg-surface-container transition-colors" title="Edit Student">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Biruk Solomon -->
+<tr class="hover:bg-surface-container-low transition-colors cursor-pointer group">
+<td class="py-3.5 px-space-md font-mono text-label-md text-primary font-semibold">SATVC-2023-0412</td>
+<td class="py-3.5 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-[12px] font-semibold font-serif">
+                          BS
+                        </div>
+<div class="flex flex-col">
+<span class="font-title-sm text-primary font-semibold group-hover:text-secondary transition-colors" style="white-space: nowrap;">Biruk Solomon</span>
+<span class="font-label-sm text-label-sm text-outline">Yeka Sub-City, AA</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-space-md text-on-surface-variant">Male</td>
+<td class="py-3.5 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                        Active
+                      </span>
+</td>
+<td class="py-3.5 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 text-on-surface-variant hover:text-primary rounded hover:bg-surface-container transition-colors" title="Edit Student">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm mt-auto border-t border-outline-variant/20">
+<span class="font-body-sm text-label-sm text-on-surface-variant">
+                Showing <span class="font-semibold text-primary">1–6</span> of <span class="font-semibold text-primary">32</span> trainees in Section II-A
+              </span>
+<div class="flex items-center gap-1">
+<button class="px-2.5 py-1 rounded text-outline hover:text-primary bg-surface border border-outline-variant/30 shadow-sm font-label-sm text-label-sm disabled:opacity-50" disabled="">
+                  Previous
+                </button>
+<button class="w-7 h-7 rounded bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center shadow-sm">
+                  1
+                </button>
+<button class="w-7 h-7 rounded hover:bg-surface text-on-surface font-label-sm text-label-sm flex items-center justify-center transition-colors">
+                  2
+                </button>
+<button class="w-7 h-7 rounded hover:bg-surface text-on-surface font-label-sm text-label-sm flex items-center justify-center transition-colors">
+                  3
+                </button>
+<span class="text-outline text-label-sm px-1">...</span>
+<button class="w-7 h-7 rounded hover:bg-surface text-on-surface font-label-sm text-label-sm flex items-center justify-center transition-colors">
+                  6
+                </button>
+<button class="px-2.5 py-1 rounded text-primary hover:bg-surface-container bg-surface border border-outline-variant/30 shadow-sm font-label-sm text-label-sm transition-colors">
+                  Next
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- CENTERED MODAL OVERLAY: Trainee Details Dossier (Open by Default) -->
+<div class="fixed inset-0 z-50 items-center justify-center p-space-md bg-primary/60 backdrop-blur-sm flex" id="student-modal"><div class="relative w-full max-w-4xl bg-surface-container-lowest rounded shadow-2xl overflow-hidden flex flex-col max-h-[94vh] border border-outline-variant/30"><div class="h-1.5 w-full bg-secondary"></div><div class="p-space-lg bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md border-b border-outline-variant/20"><div class="flex items-center gap-space-md"><div class="relative"><div class="w-16 h-16 rounded bg-primary-container text-on-primary flex items-center justify-center font-headline-md text-headline-sm shadow-sm font-serif">SB</div><span class="absolute -bottom-1 -right-1 w-5 h-5 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-sm" title="Verified Trainee"><span class="material-symbols-outlined text-[13px]">verified</span></span></div><div class="flex flex-col"><div class="flex items-center gap-space-sm flex-wrap"><h2 class="font-headline-sm text-headline-sm text-primary tracking-tight font-serif">Selamawit Bethlehem Haile</h2><span class="px-2.5 py-0.5 bg-surface-container-highest text-secondary font-label-sm text-label-sm rounded-full font-semibold border border-outline-variant/30 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Active / Enrolled</span></div><div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm font-body-sm text-on-surface-variant mt-1"><span class="font-mono text-label-md font-semibold text-primary bg-surface px-1.5 py-0.5 rounded border border-outline-variant/20">SATVC-2023-0142</span><span>•</span><span class="font-medium text-primary">Automotive Technology — Level II (Section II-A)</span></div></div></div><div class="flex items-center gap-space-xs self-end sm:self-center shrink-0"><div class="flex items-center gap-2 mr-1 shrink-0"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface text-primary font-label-sm text-label-sm border border-outline-variant/30 shadow-sm hover:bg-surface-container transition-colors shrink-0" style="white-space: nowrap;" title="Print Student ID Card"><span class="material-symbols-outlined text-[16px] text-secondary">badge</span><span>Print ID Card</span></button><button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm shadow-sm hover:opacity-90 transition-opacity shrink-0" style="white-space: nowrap;" title="Edit Student Details"><span class="material-symbols-outlined text-[16px]">edit</span><span>Edit Details</span></button></div><div class="h-5 w-px bg-outline-variant/30 hidden sm:block mx-1"></div><button class="w-8 h-8 rounded flex items-center justify-center text-outline hover:text-primary hover:bg-surface-container transition-colors shrink-0" onclick="closeDetailModal()" title="Close modal"><span class="material-symbols-outlined text-[20px]">close</span></button></div></div><div class="p-space-lg overflow-y-auto space-y-space-md"><div class="grid grid-cols-1 md:grid-cols-2 gap-space-md"><div class="bg-surface-container-low/70 p-space-md rounded border border-outline-variant/20 shadow-sm flex flex-col"><div class="flex items-center gap-2 pb-space-sm mb-space-sm text-primary border-b border-outline-variant/20"><span class="material-symbols-outlined text-secondary text-[20px]">badge</span><h3 class="font-title-sm text-title-sm uppercase tracking-wider font-semibold">Personal &amp; Guardian Details</h3></div><dl class="grid grid-cols-2 gap-y-3 font-body-sm text-body-sm"><div class="col-span-2"><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Full Name (English &amp; Amharic)</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">Selamawit Bethlehem Haile / ሰላማዊት ቤተልሔም ኃይሌ</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Gender</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">Female</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Date of Birth</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">14 Yekatit 1996 E.C. <span class="font-label-sm text-outline">(2004 G.C.)</span></dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Phone Number</dt><dd class="font-mono text-title-sm text-primary font-semibold mt-0.5">+251 91 144 8920</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Email</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">s.bethlehem@satvc.edu.et</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Dormitory Number</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">Block B, Room 204 (Dorm B-204)</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Sub-City / Woreda</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">Bole Sub-City, Woreda 03</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Kebele / House No.</dt><dd class="font-mono text-title-sm text-on-surface font-medium mt-0.5">Kebele 08 / H. 812</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Guardian Name</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5">Bethlehem Haile (Mother)</dd></div><div><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Emergency Contact</dt><dd class="font-mono text-title-sm text-primary font-semibold mt-0.5">+251 91 123 4567</dd></div><div class="col-span-2"><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Sponsoring Body</dt><dd class="font-title-sm text-secondary font-semibold mt-0.5 flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">volunteer_activism</span>Catholic Relief Services / Diocese Scholarship</dd></div></dl></div><div class="bg-surface-container-low/70 p-space-md rounded border border-outline-variant/20 shadow-sm flex flex-col"><div class="flex items-center gap-2 pb-space-sm mb-space-sm text-primary border-b border-outline-variant/20"><span class="material-symbols-outlined text-secondary text-[20px]">military_tech</span><h3 class="font-title-sm text-title-sm uppercase tracking-wider font-semibold">Academic &amp; Practical Standing</h3></div><dl class="space-y-3 font-body-sm text-body-sm"><div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/20 shadow-sm flex items-center justify-between"><div class="flex flex-col"><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">CoC Readiness Status</dt><dd class="font-title-sm text-primary font-semibold mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[16px]">verified</span>On Track - Level II Assessment Ready</dd></div><span class="px-2 py-0.5 bg-secondary text-on-secondary rounded text-label-sm font-semibold">Eligible</span></div><div class="grid grid-cols-2 gap-2"><div class="bg-surface-container-lowest p-2.5 rounded border border-outline-variant/20 shadow-sm"><dt class="font-label-sm text-label-sm text-outline block font-medium">Attendance Rate</dt><dd class="font-headline-sm text-headline-sm text-primary font-serif font-semibold mt-0.5">96.4%</dd><span class="font-label-sm text-label-sm text-secondary font-medium">Threshold: ≥ 85%</span></div><div class="bg-surface-container-lowest p-2.5 rounded border border-outline-variant/20 shadow-sm"><dt class="font-label-sm text-label-sm text-outline block font-medium">Practical Workshop Hours</dt><dd class="font-headline-sm text-headline-sm text-secondary font-serif font-semibold mt-0.5">240 <span class="text-body-sm font-normal text-outline">/ 280 hrs</span></dd><span class="font-label-sm text-label-sm text-on-surface-variant font-medium">85.7% Completed</span></div></div><div class="pt-1"><dt class="font-label-sm text-label-sm text-outline uppercase font-semibold">Assigned Lead Trainer</dt><dd class="font-title-sm text-on-surface font-medium mt-0.5 flex items-center gap-1.5"><span class="material-symbols-outlined text-secondary text-[18px]">person</span>Inst. Tadesse Bekele <span class="text-label-sm text-outline font-normal">(Senior Automotive Instructor)</span></dd></div></dl></div></div><div class="bg-surface-container-low/70 p-space-md rounded border border-outline-variant/20 shadow-sm flex flex-col gap-space-sm"><div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20"><div class="flex items-center gap-2 text-primary"><span class="material-symbols-outlined text-secondary text-[20px]">checklist</span><h3 class="font-title-sm text-title-sm uppercase tracking-wider font-semibold">courses</h3></div><span class="font-label-sm text-label-sm text-outline font-medium">Federal TVET-ET-04 Standard</span></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse text-body-sm"><thead class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider"><tr><th class="py-2 px-3">course Title</th><th class="py-2 px-3">course Code</th><th class="py-2 px-3">Assessment Result</th><th class="py-2 px-3 text-right">Score / Status</th></tr></thead><tbody class="divide-y divide-outline-variant/20 font-body-sm"><tr class="hover:bg-surface-container transition-colors"><td class="py-2.5 px-3 font-title-sm text-primary font-medium flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>Engine Overhaul &amp; Diagnostics</td><td class="py-2.5 px-3 font-mono text-label-sm text-outline">EIS-AUTO-M01</td><td class="py-2.5 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Competent</span></td><td class="py-2.5 px-3 text-right font-title-sm text-primary font-semibold">88%</td></tr><tr class="hover:bg-surface-container transition-colors"><td class="py-2.5 px-3 font-title-sm text-primary font-medium flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>Brake Systems &amp; Hydraulic Maintenance</td><td class="py-2.5 px-3 font-mono text-label-sm text-outline">EIS-AUTO-M02</td><td class="py-2.5 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Competent</span></td><td class="py-2.5 px-3 text-right font-title-sm text-primary font-semibold">92%</td></tr><tr class="hover:bg-surface-container transition-colors"><td class="py-2.5 px-3 font-title-sm text-primary font-medium flex items-center gap-2"><span class="material-symbols-outlined text-tertiary-fixed-dim text-[16px]">hourglass_top</span>Electrical &amp; Ignition Circuitry</td><td class="py-2.5 px-3 font-mono text-label-sm text-outline">EIS-AUTO-M03</td><td class="py-2.5 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed"></span>In Progress</span></td><td class="py-2.5 px-3 text-right font-title-sm text-secondary font-semibold">74%</td></tr><tr class="hover:bg-surface-container transition-colors"><td class="py-2.5 px-3 font-title-sm text-primary font-medium flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[16px]">check_circle</span>Workshop Safety &amp; Tool Maintenance</td><td class="py-2.5 px-3 font-mono text-label-sm text-outline">EIS-AUTO-M04</td><td class="py-2.5 px-3"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Competent</span></td><td class="py-2.5 px-3 text-right font-title-sm text-primary font-semibold">95%</td></tr></tbody></table></div></div><div class="bg-surface-container-low/70 p-space-md rounded border border-outline-variant/20 shadow-sm flex flex-col gap-space-xs"><div class="flex items-center gap-2 pb-space-xs text-primary border-b border-outline-variant/20"><span class="material-symbols-outlined text-secondary text-[20px]">handyman</span><h3 class="font-title-sm text-title-sm uppercase tracking-wider font-semibold">Equipment &amp; Safety Gear Checked Out</h3></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-1"><div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/20 flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">home_repair_service</span><div><span class="font-title-sm text-on-surface font-semibold block text-label-md">Workshop Toolbox #14</span><span class="font-label-sm text-outline">Assigned to Bay 2 Locker C</span></div></div><span class="px-2 py-0.5 bg-surface-container-high text-primary font-label-sm rounded font-medium">Checked Out</span></div><div class="p-2.5 rounded bg-surface-container-lowest border border-outline-variant/20 flex items-center justify-between"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">safety_check</span><div><span class="font-title-sm text-on-surface font-semibold block text-label-md">Heavy Duty Boots &amp; Coverall</span><span class="font-label-sm text-outline">Standard PPE Package</span></div></div><span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant font-label-sm rounded font-medium">Issued Sept 2023</span></div></div></div></div><div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-sm mt-auto border-t border-outline-variant/20"><div class="flex items-center gap-space-xs flex-wrap"><button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface text-primary font-label-sm text-label-sm border border-outline-variant/30 shadow-sm hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[16px] text-secondary">print</span><span>Print Dossier</span></button></div><div class="flex items-center gap-space-sm w-full sm:w-auto justify-end"><button class="px-space-md py-1.5 rounded bg-surface text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm border border-outline-variant/30 shadow-sm hover:bg-surface-container transition-colors" onclick="closeDetailModal()">Close</button><button class="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm shadow-sm hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-[16px]">grade</span><span>Record Assessment / Grade</span></button></div></div></div></div>
+<!-- Inline Interaction Logic -->
+<script>
+          function openDetailModal() {
+            const modal = document.getElementById('student-modal');
+            if (modal) {
+              modal.classList.remove('hidden');
+              modal.classList.add('flex');
+            }
+          }
+
+          function closeDetailModal() {
+            const modal = document.getElementById('student-modal');
+            if (modal) {
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+            }
+          }
+
+          // Close on escape key
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              closeDetailModal();
+            }
+          });
+        </script>
+</div>
+</main>
+</div>
+
+
+</body></html>

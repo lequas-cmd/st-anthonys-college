@@ -1,0 +1,38 @@
+/* Editorial hierarchy for the student portal */
+.sdv-dashboard :is(h1, h2, h3, h4, h5, h6),
+.sv-dashboard :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: var(--sv-navy);
+  font-family: var(--sv-serif);
+  font-weight: 700;
+  line-height: var(--sv-lh-heading);
+  text-wrap: balance;
+}
+.sv-section-title { color: var(--sv-navy); font-family: var(--sv-serif); font-weight: 700; line-height: 1.15; }
+.sv-h3 { color: var(--sv-navy); font-family: var(--sv-serif); font-size: 21px; line-height: 1.2; }
+.sv-h4 { color: var(--sv-ink); font-family: var(--sv-sans); font-size: 15px; line-height: 1.3; }
+.sv-body { color: var(--sv-ink); font-size: var(--sv-fs-base); line-height: var(--sv-lh-body); }
+.sv-body-sm { color: var(--sv-ink); font-size: var(--sv-fs-sm); line-height: 1.45; }
+.sv-muted { color: var(--sv-muted); }
+.sv-muted-light { color: var(--sv-muted-light); }
+.sv-strong { color: var(--sv-ink); font-weight: 700; }
+.sv-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--sv-muted); font-size: 11px; }
+.sv-meta b { display: block; margin-top: 2px; color: var(--sv-ink); font-size: 13px; font-weight: 700; }
+.sv-footnote { margin: 14px 0 0; color: var(--sv-muted); font-size: 11px; line-height: 1.5; }
+.sv-footnote span {
+  display: block;
+  padding: 10px 12px;
+  border-left: 3px solid var(--sv-terracotta);
+  background: var(--sv-terracotta-light);
+  color: var(--sv-terracotta-dark);
+}
+.sv-empty { margin: 0; padding: 16px 0; color: var(--sv-muted); font-size: 13px; text-align: center; }
+.sv-empty .sv-button { margin-top: 12px; }
+.sv-note {
+  display: block;
+  padding: 10px 13px;
+  border-left: 3px solid var(--sv-terracotta);
+  background: var(--sv-terracotta-light);
+  color: var(--sv-terracotta-dark);
+  font-size: 12px;
+}

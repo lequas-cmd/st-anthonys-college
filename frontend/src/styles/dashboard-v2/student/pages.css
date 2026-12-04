@@ -1,0 +1,32 @@
+/* Transcript is intentionally styled as an academic record, separate from portal chrome. */
+.sv-transcript-doc {
+  max-width: 210mm; margin: 0 auto; padding: 30px;
+  background: var(--sv-paper); color: var(--sv-ink);
+  border: 1px solid var(--sv-hairline);
+}
+.sv-transcript-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding-bottom: 18px; margin-bottom: 22px; border-bottom: 2px solid var(--sv-navy);
+}
+.sv-transcript-header .college { display: flex; align-items: center; gap: 12px; }
+.sv-transcript-header .college-strong { color: var(--sv-navy); font: 700 23px/1.1 var(--sv-serif); }
+.sv-transcript-header .doc-title { color: var(--sv-navy); font: 700 16px/1.2 var(--sv-serif); text-align: right; }
+.sv-transcript-student { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.sv-transcript-student .item { flex: 1 1 150px; padding: 10px 12px; background: var(--sv-surface); border: 1px solid var(--sv-hairline-soft); border-radius: 2px; }
+.sv-transcript-student .item .label, .sv-transcript-summary .item .label { color: var(--sv-muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sv-transcript-student .item .value { margin-top: 4px; color: var(--sv-ink); font-size: 13px; font-weight: 700; }
+.sv-transcript-term { margin-bottom: 24px; page-break-inside: avoid; }
+.sv-transcript-term-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 15px; background: var(--sv-navy); color: var(--sv-paper); }
+.sv-transcript-term-head .term-info h4 { margin-bottom: 3px; color: white; font: 700 16px/1.2 var(--sv-serif); }
+.sv-transcript-term-head .term-info p { margin: 0; color: rgba(255,255,255,.75); font-size: 10px; }
+.sv-transcript-term-gpa { text-align: right; }
+.sv-transcript-term-gpa .label { color: rgba(255,255,255,.7); font-size: 9px; text-transform: uppercase; }
+.sv-transcript-term-gpa .value { color: white; font: 700 18px var(--sv-serif); }
+.sv-transcript-table { width: 100%; margin-top: 2px; border-collapse: collapse; }
+.sv-transcript-table th { padding: 8px 10px; color: var(--sv-muted); background: var(--sv-surface); border-bottom: 1px solid var(--sv-hairline); text-align: left; font-size: 9px; }
+.sv-transcript-table td { padding: 8px 10px; color: var(--sv-ink); border-bottom: 1px solid var(--sv-hairline-soft); font-size: 11px; }
+.sv-transcript-table tbody tr:last-child td { border-bottom: 0; }
+.sv-transcript-summary { margin-top: 24px; padding: 16px; background: var(--sv-surface); border: 1px solid var(--sv-hairline); }
+.sv-transcript-summary .summary-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.sv-transcript-summary .summary-grid > * { flex: 1 1 150px; }
+.sv-transcript-summary .item .value { margin-top: 4px; color: var(--sv-ink); font: 700 18px var(--sv-serif); }

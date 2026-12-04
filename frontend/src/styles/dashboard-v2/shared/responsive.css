@@ -1,0 +1,42 @@
+/* Responsive rules for the student portal */
+@media (max-width: 820px) {
+  .sv-page-heading { align-items: flex-start; }
+  .sv-page-heading h1 { font-size: clamp(29px, 5vw, 38px); }
+  .sv-heading-actions { width: 100%; }
+  .sv-st-grid2, .sv-st-grid3, .sv-st-grid4, .sv-detail-grid, .sv-course-grid { display: flex; flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .sv-content { padding-bottom: 38px; }
+  .sv-card { padding: 15px 13px; }
+  .sv-card-heading { align-items: flex-start; }
+  .sv-card-heading h3 { font-size: 19px; }
+  .sv-stat-wrap { flex-wrap: wrap; }
+  .sv-stat-item { flex: 1 1 50%; border-bottom: 1px solid var(--sv-hairline-soft); }
+  .sv-stat-item:nth-child(2n) { border-right: 0; }
+  .sv-stat-item:nth-last-child(-n+2) { border-bottom: 0; }
+  .sv-task-row { align-items: flex-start; }
+  .sv-task-info { overflow-wrap: anywhere; }
+  .sv-progress-row { flex-wrap: wrap; }
+  .sv-progress-track { flex-basis: 100%; order: 3; }
+  .sv-transcript-doc { max-width: 100%; padding: 18px 12px; }
+  .sv-transcript-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .sv-transcript-header .doc-title { text-align: left; }
+  .sv-transcript-student { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sv-transcript-student .item { flex: 1 1 150px; }
+  .sv-transcript-summary .summary-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .sv-transcript-summary .summary-grid > * { flex: 1 1 130px; }
+  .sv-transcript-term-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .sv-transcript-term-gpa { text-align: left; }
+}
+@media (max-width: 420px) {
+  .sv-student-hero-stats { flex-wrap: wrap; }
+  .sv-gpa { flex: 1 1 100%; padding: 8px 0; }
+  .sv-gpa + .sv-gpa { border-left: 0; border-top: 1px solid #d6c4b5; }
+  .sv-st-summary-item { flex-basis: 50%; }
+  .sv-logout-btn { width: 32px; min-width: 32px; min-height: 34px; }
+}
+@media print {
+  .sv-site-header, .sv-nav-shell, .sv-heading-actions, .sv-skip-link { display: none !important; }
+  .sv-dashboard { background: white !important; color: black !important; }
+  .sv-content { width: 100% !important; max-width: none !important; padding: 0 !important; }
+}

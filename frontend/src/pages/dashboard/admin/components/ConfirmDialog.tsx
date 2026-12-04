@@ -1,4 +1,5 @@
 import React from "react";
+import { useEscapeKey } from "../../shared/useEscapeKey";
 
 type Props = {
   open: boolean;
@@ -21,6 +22,7 @@ export default function ConfirmDialog({
   onConfirm,
   onCancel,
 }: Props) {
+  useEscapeKey(open, onCancel);
   if (!open) return null;
   return (
     <div className="sa-modal-backdrop" role="dialog" aria-modal="true" onClick={onCancel}>

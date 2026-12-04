@@ -1003,13 +1003,95 @@ router.get('/teacher/announcements', authenticate, allowRoles('teacher', 'admin'
     const tid = await getTeacherIdForUser(req.user.sub, req.user.role);
     // announcements for teacher's offerings (class_group) or posted by teacher
     const [rows] = await pool.query(`
-      SELECT a.id, a.title, a.body, a.audience, a.status, a.published_at, a.created_at, a.department_id, a.class_group_id
+      SELECT a.id, a.title, a.body, a.audience, a.status, a.published_at, a.created_at, a.department_id, a.class_group_id, a.created_by
       FROM announcements a
       WHERE a.created_by = ? OR a.audience IN ('teachers','everyone')
       ORDER BY a.created_at DESC
       LIMIT 50
     `, [req.user.sub]);
     res.json({ announcements: rows });
+  } catch (error) { next(error); }
+});
+
+router.put('/teacher/attendance/sessions/:id', authenticate, allowRoles('teacher', 'admin'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const [sess] = await pool.query('SELECT offering_id FROM attendance_sessions WHERE id = ? LIMIT 1', [id]);
+    if (!sess[0]) return res.status(404).json({ message: 'Session not found.' });
+    if (!(await ownsOffering(req.user.sub, req.user.role, sess[0].offering_id))) return res.status(403).json({ message: 'Not your class.' });
+    const b = req.body ?? {};
+    const fields = [];
+    const params = [];
+    if (b.session_date !== undefined) { fields.push('session_date = ?'); params.push(b.session_date); }
+    if (b.topic !== undefined) { fields.push('topic = ?'); params.push(b.topic || null); }
+    if (fields.length) {
+      params.push(id);
+      await pool.execute(`UPDATE attendance_sessions SET ${fields.join(', ')} WHERE id = ?`, params);
+    }
+    res.json({ updated: true });
+  } catch (error) { next(error); }
+});
+
+router.delete('/teacher/attendance/sessions/:id', authenticate, allowRoles('teacher', 'admin'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const [sess] = await pool.query('SELECT offering_id FROM attendance_sessions WHERE id = ? LIMIT 1', [id]);
+    if (!sess[0]) return res.status(404).json({ message: 'Session not found.' });
+    if (!(await ownsOffering(req.user.sub, req.user.role, sess[0].offering_id))) return res.status(403).json({ message: 'Not your class.' });
+    await pool.execute('DELETE FROM attendance_sessions WHERE id = ?', [id]);
+    res.json({ deleted: true });
+  } catch (error) { next(error); }
+});
+
+router.put('/teacher/announcements/:id', authenticate, allowRoles('teacher', 'admin'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const [rows] = await pool.query('SELECT id, created_by FROM announcements WHERE id = ? LIMIT 1', [id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Announcement not found.' });
+    if (req.user.role !== 'admin' && Number(rows[0].created_by) !== Number(req.user.sub)) {
+      return res.status(403).json({ message: 'You can only edit announcements you posted.' });
+    }
+    const b = req.body ?? {};
+    const fields = [];
+    const params = [];
+    if (b.title !== undefined) { fields.push('title = ?'); params.push(String(b.title).trim()); }
+    if (b.body !== undefined) { fields.push('body = ?'); params.push(String(b.body).trim()); }
+    if (b.status !== undefined) { fields.push('status = ?'); params.push(b.status); }
+    if (fields.length) {
+      params.push(id);
+      await pool.execute(`UPDATE announcements SET ${fields.join(', ')} WHERE id = ?`, params);
+    }
+    res.json({ updated: true });
+  } catch (error) { next(error); }
+});
+
+router.delete('/teacher/announcements/:id', authenticate, allowRoles('teacher', 'admin'), async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const [rows] = await pool.query('SELECT id, created_by FROM announcements WHERE id = ? LIMIT 1', [id]);
+    if (!rows[0]) return res.status(404).json({ message: 'Announcement not found.' });
+    if (req.user.role !== 'admin' && Number(rows[0].created_by) !== Number(req.user.sub)) {
+      return res.status(403).json({ message: 'You can only delete announcements you posted.' });
+    }
+    await pool.execute('DELETE FROM announcements WHERE id = ?', [id]);
+    res.json({ deleted: true });
+  } catch (error) { next(error); }
+});
+
+router.put('/teacher/profile', authenticate, allowRoles('teacher', 'admin'), async (req, res, next) => {
+  try {
+    const tid = await getTeacherIdForUser(req.user.sub, req.user.role);
+    if (!tid) return res.status(404).json({ message: 'Teacher profile not found.' });
+    const b = req.body ?? {};
+    const fields = [];
+    const params = [];
+    if (b.phone !== undefined) { fields.push('phone = ?'); params.push(b.phone || null); }
+    if (b.email !== undefined) { fields.push('email = ?'); params.push(b.email || null); }
+    if (fields.length) {
+      params.push(tid);
+      await pool.execute(`UPDATE teachers SET ${fields.join(', ')} WHERE id = ?`, params);
+    }
+    res.json({ updated: true });
   } catch (error) { next(error); }
 });
 

@@ -1,0 +1,150 @@
+/* =============================================================================
+   Admin Academics — scoped styles (root .aac)
+   Migration of stitch-exports/admin/academics.html. Uses --ds-* tokens only.
+   ============================================================================= */
+
+.aac {
+  --aac-primary: var(--ds-espresso, #3e2723);
+  --aac-primary-deep: var(--ds-espresso-deep, #2a1a17);
+  --aac-secondary: var(--ds-terracotta, #b85d3b);
+  --aac-secondary-soft: var(--ds-terracotta-light, #fdf0ea);
+  --aac-paper: var(--ds-paper, #ffffff);
+  --aac-low: var(--ds-cream, #faf6f0);
+  --aac-container: var(--ds-cream-2, #f3ece3);
+  --aac-high: var(--ds-cream-3, #e9ded3);
+  --aac-ink: var(--ds-ink, #2b1b17);
+  --aac-muted: var(--ds-muted, #7a5c52);
+  --aac-muted-light: var(--ds-muted-light, #9e7a6e);
+  --aac-line: var(--ds-hairline, #d9c9be);
+  --aac-line-soft: var(--ds-hairline-soft, #e8dbd4);
+  --aac-gold: var(--ds-gold-warm, #e09f3e);
+  --aac-serif: var(--ds-serif, "Newsreader", Georgia, serif);
+  --aac-sans: var(--ds-sans, "Inter", system-ui, sans-serif);
+  --aac-r: var(--r-lg, 0.56rem);
+
+  display: flex; flex-direction: column; gap: 1.5rem;
+  color: var(--aac-ink); font-family: var(--aac-sans);
+}
+.aac *, .aac *::before, .aac *::after { box-sizing: border-box; }
+
+/* ---- header ---- */
+.aac-header { display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 900px) { .aac-header { flex-direction: row; align-items: center; justify-content: space-between; } }
+.aac-crumb {
+  display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.25rem;
+  text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.6875rem; font-weight: 600; color: var(--aac-muted);
+}
+.aac-crumb .cur { color: var(--aac-secondary); font-weight: 700; }
+.aac-title-row { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.aac-title { margin: 0; font-family: var(--aac-serif); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; font-weight: 600; color: var(--aac-primary); }
+.aac-badge { font-size: 0.75rem; font-weight: 500; padding: 0.125rem 0.5rem; border-radius: 0.25rem; background: var(--aac-high); color: var(--aac-muted); white-space: nowrap; }
+.aac-sub { margin: 0.125rem 0 0; font-size: 0.875rem; color: var(--aac-muted); }
+.aac-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; flex-shrink: 0; }
+.aac-btn {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  padding: 0.5rem 1rem; border-radius: var(--aac-r);
+  background: var(--aac-paper); color: var(--aac-primary);
+  border: 1px solid var(--aac-line-soft); box-shadow: 0 1px 2px rgba(43,27,23,0.08);
+  font-size: 0.875rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 140ms ease;
+}
+.aac-btn:hover { background: var(--aac-high); }
+.aac-btn--primary { background: var(--aac-primary); color: var(--ds-paper, #fff); border-color: var(--aac-primary); }
+.aac-btn--primary:hover { background: var(--aac-primary-deep); }
+
+/* ---- KPI cards ---- */
+.aac-kpis { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 768px) { .aac-kpis { grid-template-columns: repeat(3, 1fr); } }
+.aac-kpi {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+  padding: 1rem; border-radius: 0.75rem; background: var(--aac-paper); box-shadow: 0 1px 2px rgba(43,27,23,0.06);
+}
+.aac-kpi-label { display: block; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.6875rem; font-weight: 600; color: var(--aac-muted); }
+.aac-kpi-value { display: block; margin-top: 0.25rem; font-family: var(--aac-serif); font-size: 1.75rem; line-height: 1.1; font-weight: 600; color: var(--aac-primary); }
+.aac-kpi-sub { display: block; margin-top: 0.125rem; font-size: 0.875rem; color: var(--aac-muted-light); }
+.aac-kpi-icon { flex-shrink: 0; width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; background: var(--aac-high); color: var(--aac-primary); }
+.aac-kpi-icon--accent { background: var(--aac-secondary-soft); color: var(--aac-secondary); }
+
+/* ---- operational container ---- */
+.aac-container { border-radius: 0.75rem; background: var(--aac-paper); box-shadow: 0 1px 2px rgba(43,27,23,0.06); overflow: hidden; display: flex; flex-direction: column; }
+
+/* tab strip */
+.aac-tabbar { display: flex; align-items: center; justify-content: space-between; padding: 0 1rem; background: color-mix(in srgb, var(--aac-low) 70%, transparent); overflow-x: auto; }
+.aac-tabs { display: flex; align-items: center; gap: 0.25rem; }
+.aac-tab {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 1rem; font-size: 0.875rem; font-weight: 500; color: var(--aac-muted);
+  background: none; border: none; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: color 140ms ease;
+}
+.aac-tab:hover { color: var(--aac-primary); }
+.aac-tab--active { color: var(--aac-primary); font-weight: 700; }
+.aac-tab-count { font-size: 0.6875rem; font-weight: 600; padding: 0.125rem 0.5rem; border-radius: 999px; background: var(--aac-high); color: var(--aac-muted); }
+.aac-tab--active .aac-tab-count { background: var(--aac-primary); color: var(--ds-paper, #fff); }
+.aac-indicator { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--aac-secondary); }
+.aac-term { display: none; align-items: center; gap: 0.5rem; padding: 0.5rem 0; white-space: nowrap; }
+@media (min-width: 1024px) { .aac-term { display: flex; } }
+.aac-term-label { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.6875rem; font-weight: 600; color: var(--aac-muted); }
+.aac-term-value { font-size: 0.75rem; font-weight: 600; color: var(--aac-primary); background: var(--aac-container); padding: 0.25rem 0.625rem; border-radius: 0.25rem; }
+
+/* filters */
+.aac-filters { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; justify-content: space-between; }
+@media (min-width: 768px) { .aac-filters { flex-direction: row; align-items: center; } }
+.aac-filters-left { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; flex: 1; }
+.aac-search { position: relative; display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 240px; max-width: 28rem; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--aac-low); color: var(--aac-muted); }
+.aac-search input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-size: 0.875rem; color: var(--aac-ink); }
+.aac-search input::placeholder { color: color-mix(in srgb, var(--aac-muted) 60%, transparent); }
+.aac-kbd { display: none; font-size: 0.6875rem; color: var(--aac-muted-light); background: var(--aac-high); padding: 0.125rem 0.375rem; border-radius: 0.25rem; white-space: nowrap; }
+@media (min-width: 640px) { .aac-kbd { display: inline-block; } }
+.aac-select {
+  appearance: none; padding: 0.5rem 2rem 0.5rem 1rem; border-radius: 0.5rem;
+  background: var(--aac-low) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a5c52' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 0.5rem center;
+  color: var(--aac-ink); font-size: 0.875rem; font-weight: 600; cursor: pointer; white-space: nowrap; border: none;
+}
+.aac-reset { font-size: 0.875rem; font-weight: 600; color: var(--aac-secondary); background: none; border: none; cursor: pointer; padding: 0.25rem 0.5rem; white-space: nowrap; }
+.aac-reset:hover { color: var(--aac-primary); }
+.aac-count { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; color: var(--aac-muted); white-space: nowrap; }
+
+/* tables */
+.aac-table-wrap { overflow-x: auto; width: 100%; }
+.aac-table { width: 100%; border-collapse: collapse; min-width: 860px; }
+.aac-table thead th {
+  padding: 1rem; text-align: left; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.05em;
+  font-size: 0.75rem; font-weight: 600; color: var(--aac-muted); background: var(--aac-low);
+}
+.aac-table tbody td { padding: 1rem; border-top: 1px solid color-mix(in srgb, var(--aac-high) 60%, transparent); font-size: 0.875rem; vertical-align: middle; }
+.aac-table tbody tr { transition: background 120ms ease; }
+.aac-table tbody tr:hover { background: color-mix(in srgb, var(--aac-low) 50%, transparent); }
+
+.aac-dept { display: flex; align-items: flex-start; gap: 0.5rem; }
+.aac-ic { width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; background: var(--aac-container); color: var(--aac-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.125rem; }
+.aac-ic--secondary { color: var(--aac-secondary); }
+.aac-cell { display: flex; flex-direction: column; min-width: 0; }
+.aac-name { font-size: 0.875rem; font-weight: 600; color: var(--aac-primary); white-space: nowrap; }
+.aac-sub { font-size: 0.6875rem; color: var(--aac-muted); white-space: nowrap; }
+.aac-sub strong { font-weight: 500; color: var(--aac-ink); }
+.aac-code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.6875rem; font-weight: 600; color: var(--aac-primary); background: var(--aac-container); padding: 0.25rem 0.625rem; border-radius: 0.25rem; white-space: nowrap; }
+.aac-chip { font-size: 0.875rem; font-weight: 500; color: var(--aac-ink); background: var(--aac-high); padding: 0.125rem 0.625rem; border-radius: 999px; white-space: nowrap; }
+.aac-chip--level { background: color-mix(in srgb, var(--aac-secondary-soft) 50%, transparent); color: var(--aac-secondary); }
+.aac-chip--plain { background: var(--aac-container); color: var(--aac-primary); border-radius: 0.25rem; font-size: 0.6875rem; }
+.aac-trainees { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 600; color: var(--aac-primary); white-space: nowrap; }
+.aac-trainees .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--aac-secondary); }
+.aac-accred { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.625rem; border-radius: 999px; background: var(--aac-high); color: var(--aac-primary); font-size: 0.6875rem; font-weight: 600; white-space: nowrap; }
+.aac-accred .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--aac-gold); }
+.aac-status { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0.625rem; border-radius: 999px; background: var(--aac-high); color: var(--aac-primary); font-size: 0.6875rem; font-weight: 600; white-space: nowrap; }
+.aac-status .dot { width: 0.375rem; height: 0.375rem; border-radius: 999px; background: var(--aac-secondary); }
+.aac-status--inactive { background: var(--aac-container); color: var(--aac-muted); }
+.aac-status--inactive .dot { background: var(--aac-muted-light); }
+.aac-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.aac-link-btn { padding: 0.25rem 0.625rem; border: none; border-radius: 0.25rem; background: none; color: var(--aac-primary); font-size: 0.875rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.aac-link-btn:hover { background: var(--aac-container); }
+.aac-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 1.9rem; height: 1.9rem; border: none; border-radius: 0.25rem; background: none; color: var(--aac-muted); cursor: pointer; }
+.aac-icon-btn:hover { color: var(--aac-primary); background: var(--aac-container); }
+.aac-icon-btn--danger:hover { color: var(--ds-bad, #a33232); background: var(--ds-bad-bg, #fbeaea); }
+
+.aac-empty { padding: 2.5rem 1rem; text-align: center; color: var(--aac-muted); font-size: 0.875rem; }
+
+/* footer */
+.aac-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 1rem; background: color-mix(in srgb, var(--aac-low) 60%, transparent); color: var(--aac-muted); font-size: 0.6875rem; }
+.aac-foot-left { display: flex; align-items: center; gap: 0.5rem; }
+.aac-foot .sep { color: var(--aac-line); }
+.aac-page { padding: 0.25rem 0.5rem; border-radius: 0.25rem; color: var(--aac-muted); }
+.aac-page--active { font-weight: 700; color: var(--aac-primary); }

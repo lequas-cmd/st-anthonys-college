@@ -1,0 +1,24 @@
+/* =============================================================================
+   Saint Anthony's – Student Dashboard v2
+   Fresh CSS architecture for the student dashboard presentation layer.
+   Does not import or depend on legacy dashboard stylesheets.
+
+   Design tokens: Deep Espresso (#3e2723), Warm Cream (#faf6f0),
+   Warm Terracotta (#b85d3b), Golden Ochre (#e09f3e), Dark Umber (#2b1b17).
+   ============================================================================= */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./shared/layout.css";
+@import "./shared/typography.css";
+@import "./shared/cards.css";
+@import "./shared/buttons.css";
+@import "./shared/forms.css";
+@import "./shared/tables.css";
+@import "./shared/badges.css";
+@import "./shared/utilities.css";
+@import "./student/layout.css";
+@import "./student/pages.css";
+@import "./shared/responsive.css";
+
+@import "./redesign.css";

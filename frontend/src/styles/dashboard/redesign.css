@@ -1,0 +1,68 @@
+/* =============================================================================
+   Admin + Teacher presentation refinements — token-driven only
+   ============================================================================= */
+
+.sa-dashboard {
+  --ds-sidebar-w: 232px;
+  --ds-topbar-h: 56px;
+  --ds-content-max: 1280px;
+  --ds-edge: 24px;
+  --sa-panel-gap: 16px;
+  --sa-card-radius: var(--ds-radius-lg);
+  --sa-card-pad: 18px;
+}
+
+/* Sidebar denser, consistent with student */
+.sa-dashboard .sa-sidebar {
+  width: var(--ds-sidebar-w);
+  flex-basis: var(--ds-sidebar-w);
+  padding: 14px 10px 12px;
+}
+.sa-dashboard .sa-nav a {
+  min-height: 36px;
+  font-size: var(--ds-text-sm);
+}
+.sa-dashboard .sa-breadcrumb {
+  font-size: var(--ds-text-sm);
+}
+.sa-dashboard .sa-breadcrumb b {
+  font-size: var(--ds-text-base);
+  font-weight: 600;
+}
+
+/* Gradebook sticky columns (teacher) */
+.sa-xl-sticky-row {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.sa-xl-sticky-student {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 160px;
+  max-width: 200px;
+  padding: 8px 12px;
+  background: var(--ds-paper-warm);
+  border-right: 1px solid var(--ds-hairline-soft);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+}
+.sa-xl-sticky-grade {
+  min-width: 72px;
+  padding: 6px 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.sa-xl-sticky-total {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  min-width: 64px;
+  padding: 8px;
+  background: var(--ds-cream);
+  border-left: 1px solid var(--ds-hairline-soft);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

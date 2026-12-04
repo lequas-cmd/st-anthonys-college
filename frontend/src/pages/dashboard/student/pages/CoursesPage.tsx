@@ -1,6 +1,10 @@
+// =============================================================================
+// Saint Anthony's – Student Dashboard v2 Courses Page
+// Uses dashboard-v2 CSS system (sv-* classes). Preserves all API calls and data logic.
+// =============================================================================
+
 import React, { useEffect, useState } from "react";
-import "../../../../styles/dashboard/shared.css";
-import "../../../../styles/dashboard/student.css";
+import { ChevronRight } from "lucide-react";
 import { apiRequest } from "../../../../services/api";
 import SkeletonLoader from "../../../../components/SkeletonLoader";
 import {
@@ -14,13 +18,13 @@ import {
   gradeTone,
   letterGradeClass,
   statusTone,
-} from "../utils/studentPortal";
-
+} from "../../student/utils/studentPortal";
 /* ---------- course card (list view) ---------- */
 function CourseCard({ course, onOpen }: { course: StudentCourse; onOpen: (c: StudentCourse) => void }) {
+  const pass = course.percent != null ? course.percent >= 60 : null;
   return (
     <article
-      className="sa-course-card"
+      className="sv-course-card"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => { if (e.key === "Enter") onOpen(course); }}
@@ -58,20 +62,20 @@ function CourseCard({ course, onOpen }: { course: StudentCourse; onOpen: (c: Stu
 function CoursesList({ courses, onOpen }: { courses: StudentCourse[]; onOpen: (c: StudentCourse) => void }) {
   if (courses.length === 0) {
     return (
-      <section className="sa-card" aria-labelledby="courses-h">
-        <div className="sa-card-heading">
+      <section className="sv-card" aria-labelledby="courses-h">
+        <div className="sv-card-heading">
           <div><h3 id="courses-h">My courses</h3><p>Registrar-enrolled classes this college year.</p></div>
         </div>
-        <p className="sa-st-empty">You are not currently enrolled in any courses.</p>
+        <p className="sv-empty">You are not currently enrolled in any courses.</p>
       </section>
     );
   }
   return (
-    <section className="sa-card" aria-labelledby="courses-h">
-      <div className="sa-card-heading">
+    <section className="sv-card" aria-labelledby="courses-h">
+      <div className="sv-card-heading">
         <div><h3 id="courses-h">My courses</h3><p>Registrar-enrolled classes this college year.</p></div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "var(--sp-4)" }}>
+      <div className="sv-course-grid">
         {courses.map((course) => (
           <CourseCard key={course.offering_id} course={course} onOpen={onOpen} />
         ))}
@@ -86,15 +90,15 @@ function CourseDetail({ course, onBack }: { course: StudentCourseDetail; onBack:
 
   return (
     <>
-      <button type="button" className="sa-link-button" onClick={onBack}>
+      <button type="button" className="sv-link-button" onClick={onBack}>
         ← Back to my courses
       </button>
-      <section className="sa-card" aria-labelledby="detail-h">
-        <div className="sa-card-heading">
+      <section className="sv-card" aria-labelledby="detail-h">
+        <div className="sv-card-heading">
           <div>
             <h3 id="detail-h">{c.course_code}</h3>
             <p>{c.course_title}</p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-1) var(--sp-3)", fontSize: "var(--fs-xs)", color: "var(--ds-muted)", marginTop: "var(--sp-2)" }}>
+            <div className="course-meta-wrap">
               <span>Section {c.section}</span>
               <span>·</span>
               <span>{c.teacher || "Instructor not assigned"}</span>
@@ -104,50 +108,49 @@ function CourseDetail({ course, onBack }: { course: StudentCourseDetail; onBack:
               <span>{c.semester_name} · {c.academic_year}</span>
             </div>
             {c.credit_hours && (
-              <p className="sa-st-note" style={{ marginTop: "var(--sp-3)" }}>
+              <p className="sv-footnote">
                 {c.credit_hours} credit hour{c.credit_hours === 1 ? "" : "s"} · Status:{" "}
-                <span className={`sa-badge ${statusTone(c.status)}`}>{c.status}</span>
+                <span className={`sv-badge ${statusTone(c.status)}`}>{c.status}</span>
               </p>
             )}
           </div>
-          <div className="sa-stat-wrap">
+          <div className="sv-stat-wrap">
             {summary ? (
               <>
-                <div className="sa-stat-item">
-                  <span className="sa-stat-label">Course percent</span>
-                  <strong className="sa-stat-value">{formatPercent(summary.percent)}</strong>
+                <div className="sv-stat-item">
+                  <span className="sv-stat-label">Course percent</span>
+                  <strong className="sv-stat-value">{formatPercent(summary.percent)}</strong>
                 </div>
-                <div className="sa-stat-item">
-                  <span className="sa-stat-label">Grade</span>
-                  <strong className="sa-stat-value" style={{ color: "var(--ds-terracotta-dark)" }}>
-                    {summary.letter_grade || "—"}
-                  </strong>
+                <div className="sv-stat-item">
+                  <span className="sv-stat-label">Grade</span>
+                  <strong className="sv-stat-value sv-grade">{summary.letter_grade || "—"}</strong>
                 </div>
-                <div className="sa-stat-item">
-                  <span className="sa-stat-label">Grade point</span>
-                  <strong className="sa-stat-value">{summary.grade_point != null ? summary.grade_point.toFixed(2) : "—"}</strong>
+                <div className="sv-stat-item">
+                  <span className="sv-stat-label">Grade point</span>
+                  <strong className="sv-stat-value">{summary.grade_point != null ? summary.grade_point.toFixed(2) : "—"}</strong>
                 </div>
-                <div className="sa-stat-item">
-                  <span className="sa-stat-label">Assessments</span>
-                  <strong className="sa-stat-value">{summary.assessments_count}</strong>
+                <div className="sv-stat-item">
+                  <span className="sv-stat-label">Assessments</span>
+                  <strong className="sv-stat-value">{summary.assessments_count}</strong>
                 </div>
               </>
             ) : (
-              <p className="sa-st-empty">No published grades for this course yet.</p>
+              <p className="sv-empty">No published grades for this course yet.</p>
             )}
           </div>
         </div>
+      </section>
 
-        {/* timetable + grades side by side */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--sp-4)", marginTop: "var(--sp-4)" }}>
-          <section className="sa-card" aria-labelledby="tt-h">
-            <div className="sa-card-heading">
+      {/* timetable + grades side by side */}
+      <div className="sv-detail-grid">
+          <section className="sv-card" aria-labelledby="tt-h">
+            <div className="sv-card-heading">
               <div><h3 id="tt-h">Class schedule</h3><p>Weekly timetable for this course.</p></div>
             </div>
             {timetable.length === 0 ? (
-              <p className="sa-st-empty">No timetable entries for this course.</p>
+              <p className="sv-empty">No timetable entries for this course.</p>
             ) : (
-              <table className="sa-table sa-st-restable" role="region" aria-label="Timetable entries">
+              <table className="sv-table sv-st-restable" aria-label="Timetable entries">
                 <thead>
                   <tr>
                     <th scope="col">Day</th>
@@ -163,7 +166,7 @@ function CourseDetail({ course, onBack }: { course: StudentCourseDetail; onBack:
                       <td data-label="Time">{formatTimeRange(slot.starts_at, slot.ends_at)}</td>
                       <td data-label="Room">{slot.room || "TBA"}</td>
                       <td data-label="Status">
-                        <span className={`sa-badge ${statusTone(slot.status)}`}>{slot.status}</span>
+                        <span className={`sv-badge ${statusTone(slot.status)}`}>{slot.status}</span>
                       </td>
                     </tr>
                   ))}
@@ -172,14 +175,14 @@ function CourseDetail({ course, onBack }: { course: StudentCourseDetail; onBack:
             )}
           </section>
 
-          <section className="sa-card" aria-labelledby="grades-h">
-            <div className="sa-card-heading">
+          <section className="sv-card" aria-labelledby="grades-h">
+            <div className="sv-card-heading">
               <div><h3 id="grades-h">Grades</h3><p>Published results for this course.</p></div>
             </div>
             {grades.length === 0 ? (
-              <p className="sa-st-empty">No grades have been published yet.</p>
+              <p className="sv-empty">No grades have been published yet.</p>
             ) : (
-              <table className="sa-table sa-st-restable" role="region" aria-label="Course grades">
+              <table className="sv-table sv-st-restable" aria-label="Course grades">
                 <thead>
                   <tr>
                     <th scope="col">Assessment</th>
@@ -195,10 +198,10 @@ function CourseDetail({ course, onBack }: { course: StudentCourseDetail; onBack:
                       <td data-label="Assessment">{g.title}</td>
                       <td data-label="Type">{assessmentTypeLabel(g.type)}</td>
                       <td data-label="Score">
-                        <b>{g.score}</b><span className="sa-st-max"> / {g.max_score}</span>
+                        <b>{g.score}</b><span className="sv-st-max"> / {g.max_score}</span>
                       </td>
                       <td data-label="Grade">
-                        <span className={`sa-badge ${gradeTone(g.letter_grade)} ${letterGradeClass(g.letter_grade)}`}>
+                        <span className={`sv-badge ${gradeTone(g.letter_grade)} ${letterGradeClass(g.letter_grade)}`}>
                           {g.letter_grade || "—"}
                         </span>
                       </td>
@@ -210,7 +213,6 @@ function CourseDetail({ course, onBack }: { course: StudentCourseDetail; onBack:
             )}
           </section>
         </div>
-      </section>
     </>
   );
 }
@@ -261,7 +263,7 @@ export default function CoursesPage() {
   };
 
   if (loading) return <SkeletonLoader />;
-  if (error) return <div className="sa-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
+  if (error) return <div className="sv-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
 
   return (
     <>

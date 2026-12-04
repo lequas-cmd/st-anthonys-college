@@ -1,7 +1,10 @@
+// =============================================================================
+// Saint Anthony's – Student Dashboard v2 Transcript Page
+// Uses dashboard-v2 CSS system (sv-* classes). Preserves all API calls and data logic.
+// =============================================================================
+
 import React, { useEffect, useState } from "react";
 import { Printer } from "lucide-react";
-import "../../../../styles/dashboard/shared.css";
-import "../../../../styles/dashboard/student.css";
 import { apiRequest } from "../../../../services/api";
 import SkeletonLoader from "../../../../components/SkeletonLoader";
 import {
@@ -10,8 +13,7 @@ import {
   formatGpa,
   formatPercent,
   letterGradeClass,
-} from "../utils/studentPortal";
-
+} from "../../student/utils/studentPortal";
 type Props = {
   studentId: number;
   studentName: string;
@@ -46,7 +48,7 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
   };
 
   if (loading) return <SkeletonLoader />;
-  if (error) return <div className="sa-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
+  if (error) return <div className="sv-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
   if (!data) return null;
 
   const { student, terms, cumulative_gpa, cumulative_credits } = data;
@@ -58,31 +60,31 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
 
   return (
     <>
-      <section className="sa-card sa-card-hover" aria-labelledby="overview-h">
-        <div className="sa-card-heading">
+      <section className="sv-card sv-card-hover" aria-labelledby="overview-h">
+        <div className="sv-card-heading">
           <div>
             <h3 id="overview-h">Official transcript</h3>
             <p>
               Published terms only. Print or save as PDF using your browser's print dialog.
             </p>
           </div>
-          <div className="sa-heading-actions">
-            <button type="button" className="sa-button sa-button-outline" onClick={printTranscript}>
+          <div className="sv-heading-actions">
+            <button type="button" className="sv-button sv-button-outline" onClick={printTranscript}>
               <Printer size={16} /> Print / Save as PDF
             </button>
           </div>
         </div>
 
-        <div className="sa-transcript-doc" id="transcript-print">
-          <div className="sa-transcript-header">
+        <div className="sv-transcript-doc" id="transcript-print">
+          <div className="sv-transcript-header">
             <div className="college">
               <div className="college-strong">Saint Anthony's</div>
-              <div style={{ fontSize: "var(--fs-xs)", color: "var(--ds-muted)" }}>Technical & Vocational College</div>
+              <div style={{ fontSize: "var(--sv-fs-xs)", color: "var(--sv-muted)" }}>Technical & Vocational College</div>
             </div>
             <div className="doc-title">Official Transcript</div>
           </div>
 
-          <div className="sa-transcript-student">
+          <div className="sv-transcript-student">
             <div className="item">
               <span className="label">Student</span>
               <span className="value">{student.first_name} {student.last_name}</span>
@@ -98,23 +100,23 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
           </div>
 
           {terms.map((term) => (
-            <section key={term.id} className="sa-transcript-term">
-              <div className="sa-transcript-term-head">
+            <section key={term.id} className="sv-transcript-term">
+              <div className="sv-transcript-term-head">
                 <div className="term-info">
                   <h4>{term.name} · {term.academic_year}</h4>
                   <p>
                     {formatDate(term.starts_on)} – {formatDate(term.ends_on)}
                     {term.is_current ? " · Current term" : ""}
                   </p>
-                  <p className="sa-st-meta">Published {formatDate(term.published_at)}</p>
+                  <p className="sv-st-meta">Published {formatDate(term.published_at)}</p>
                 </div>
-                <div className="sa-transcript-term-gpa">
+                <div className="sv-transcript-term-gpa">
                   <span className="label">Term GPA</span>
                   <span className="value">{formatGpa(term.gpa)}</span>
                 </div>
               </div>
 
-              <table className="sa-transcript-table">
+              <table className="sv-transcript-table">
                 <thead>
                   <tr>
                     <th scope="col">Course</th>
@@ -129,7 +131,7 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
                     <tr key={`${term.id}-${course.course_code}`}>
                       <td data-label="Course">
                         <strong>{course.course_code}</strong>
-                        <small className="sa-st-block">{course.course_title}</small>
+                        <small className="sv-st-block">{course.course_title}</small>
                       </td>
                       <td data-label="Credit hours">{course.credit_hours}</td>
                       <td data-label="Percent">
@@ -137,13 +139,13 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
                       </td>
                       <td data-label="Grade">
                         <span
-                          className={`sa-badge ${course.is_pass ? "success" : "warning"} ${letterGradeClass(course.letter_grade)}`}
+                          className={`sv-badge ${course.is_pass ? "success" : "warning"} ${letterGradeClass(course.letter_grade)}`}
                         >
                           {course.letter_grade || "—"}
                         </span>
                       </td>
                       <td data-label="Pass">
-                        {course.is_pass ? <span className="sa-badge success">Yes</span> : <span className="sa-badge warning">No</span>}
+                        {course.is_pass ? <span className="sv-badge success">Yes</span> : <span className="sv-badge warning">No</span>}
                       </td>
                     </tr>
                   ))}
@@ -152,7 +154,7 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
             </section>
           ))}
 
-          <div className="sa-transcript-summary">
+          <div className="sv-transcript-summary">
             <div className="summary-grid">
               <div className="item">
                 <span className="label">Total courses</span>
@@ -171,14 +173,14 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
                 <span className="value">{cumulative_credits}</span>
               </div>
             </div>
-            <p className="sa-st-note" style={{ marginTop: "var(--sp-4)", marginBottom: 0 }}>
+            <p className="sv-footnote">
               This transcript includes published terms only. Unpublished terms are not shown. To request a correction or
               an official sealed copy, contact the registrar's office.
             </p>
           </div>
         </div>
 
-        <p className="sa-st-footnote">
+        <p className="sv-footnote">
           {totalCourses} course{totalCourses === 1 ? "" : "s"} recorded · {gradedCourses} with published results.
           Terms are shown only after the college publishes results for that term.
         </p>
@@ -187,16 +189,16 @@ export default function TranscriptPage({ studentId, studentName }: Props) {
       <style>
         {`
           @media print {
-            .sa-sidebar, .sa-topbar, .sa-alert-panel, .sa-button, .sa-link-button,
-            .sa-heading-actions, .sa-st-footnote {
+            .sa-sidebar, .sv-sidebar, .sv-topbar, .sv-alert-panel, .sv-button, .sv-link-button,
+            .sv-heading-actions, .sv-footnote {
               display: none !important;
             }
-            .sa-dashboard { background: #fff !important; color: #000 !important; }
-            .sa-content { max-width: none !important; width: 100% !important; padding: 0 !important; }
-            .sa-card { border-radius: 0 !important; border-color: #bbb !important; break-inside: avoid; box-shadow: none !important; }
-            .sa-transcript-doc { box-shadow: none !important; border: none !important; }
-            .sa-st-restable td::before { content: none !important; }
-            .sa-st-restable td { display: table-cell !important; padding: 0.5rem 0.75rem; }
+            .sv-dashboard, .sa-dashboard { background: #fff !important; color: #000 !important; }
+            .sv-content, .sa-content { max-width: none !important; width: 100% !important; padding: 0 !important; }
+            .sv-card, .sa-card { border-radius: 0 !important; border-color: #bbb !important; break-inside: avoid; box-shadow: none !important; }
+            .sv-transcript-doc { box-shadow: none !important; border: none !important; }
+            .sv-st-restable td::before { content: none !important; }
+            .sv-st-restable td { display: table-cell !important; padding: 0.5rem 0.75rem; }
           }
         `}
       </style>

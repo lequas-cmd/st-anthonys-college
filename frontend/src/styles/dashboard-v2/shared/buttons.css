@@ -1,0 +1,39 @@
+/* Shared control language with admin sa-button */
+.sv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--sv-control-h, 36px);
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--sv-r-sm);
+  font-size: var(--sv-fs-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--sv-fast) var(--sv-ease), border-color var(--sv-fast) var(--sv-ease), color var(--sv-fast) var(--sv-ease);
+}
+.sv-button:active:not(:disabled) { transform: translateY(1px); }
+.sv-button-primary { background: var(--sv-navy); color: white; border-color: var(--sv-navy); }
+.sv-button-primary:hover:not(:disabled) { background: var(--sv-navy-deep); border-color: var(--sv-navy-deep); }
+.sv-button-outline { background: var(--sv-paper); color: var(--sv-ink); border-color: var(--sv-hairline); }
+.sv-button-outline:hover:not(:disabled) { background: var(--sv-surface-2); border-color: var(--sv-terracotta-dark); }
+.sv-button-terracotta { background: var(--sv-terracotta); color: white; border-color: var(--sv-terracotta); }
+.sv-button-terracotta:hover:not(:disabled) { background: var(--sv-terracotta-dark); border-color: var(--sv-terracotta-dark); }
+.sv-button-ghost { min-height: auto; padding: 4px 8px; border: 0; background: transparent; color: var(--sv-ink); }
+.sv-button-ghost:hover { background: var(--sv-surface-2); }
+.sv-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.sv-link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--sv-terracotta-dark);
+  font-size: var(--sv-fs-xs);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.sv-link-button:hover:not(:disabled) { color: var(--sv-terracotta); text-decoration: underline; }

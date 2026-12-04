@@ -5,6 +5,14 @@
    Warm Terracotta (#B85D3B), Golden Ochre (#E09F3E).
    ========================================================= */
 
+/* ── Portal-only 90% scale ──
+   Matches the "90% browser zoom" look without zoom/transform by
+   reducing the root font size for this page only. All sizes on the
+   portal are rem-based, so type, spacing and controls scale together. */
+html.portal-scale-90 {
+  font-size: 90%;
+}
+
 /* ── Page shell ── */
 .portal-page {
   display: flex;
@@ -50,8 +58,8 @@
 }
 
 .portal-topbar-logo {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -281,8 +289,8 @@
 }
 
 .portal-partner-badge img {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
   object-fit: contain;
   background: rgba(255, 255, 255, 0.9);
   border-radius: 3px;
@@ -292,7 +300,7 @@
 
 .portal-partner-divider {
   width: 1px;
-  height: 20px;
+  height: 1.25rem;
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -337,7 +345,7 @@ a.portal-contact-item:hover {
 
 .portal-form-panel {
   width: 100%;
-  max-width: 420px;
+  max-width: 26.25rem;
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -363,8 +371,8 @@ a.portal-contact-item:hover {
 
 .portal-eyebrow-pip {
   display: inline-block;
-  width: 7px;
-  height: 7px;
+  width: 0.4375rem;
+  height: 0.4375rem;
   border-radius: 50%;
   background: var(--terracotta);
   flex-shrink: 0;

@@ -1,5 +1,5 @@
 import React from "react";
-import "../styles/dashboard/shared.css";
+import "../styles/dashboard/index.css";
 
 type SkeletonLoaderProps = {
   className?: string;

@@ -1,0 +1,185 @@
+/* =============================================================================
+   Admin sidebar — Stitch light theme (scoped to .sa-dashboard--admin)
+   Migration of the shared <aside> in stitch-exports/admin/*.html.
+   Teacher/Student sidebars are unaffected (rules require the admin modifier).
+   ============================================================================= */
+
+.sa-dashboard--admin .sa-sidebar {
+  width: 18rem;
+  flex: 0 0 18rem;
+  background: #f7f3ed;
+  color: #504442;
+  border-right: 1px solid rgba(211, 195, 192, 0.3);
+  box-shadow: 0 1px 8px rgba(43, 27, 23, 0.06);
+  padding: 0;
+  scrollbar-color: rgba(62, 39, 35, 0.15) transparent;
+}
+
+/* ---- brand header ---- */
+.sa-dashboard--admin .sa-sidebar-header {
+  padding: 1.5rem 1rem;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(211, 195, 192, 0.2);
+}
+.sa-dashboard--admin .sa-brand { gap: 0.5rem; }
+.sa-dashboard--admin .sa-brand-monogram {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 0.25rem;
+  background: #3e2723;
+  color: #fff;
+  font-family: var(--ds-serif, "Newsreader", Georgia, serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 1px 2px rgba(43, 27, 23, 0.15);
+}
+.sa-dashboard--admin .sa-brand strong {
+  color: #271310;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sa-dashboard--admin .sa-brand span {
+  margin-top: 1px;
+  color: #994626;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Stitch has no standalone role label above the nav */
+.sa-dashboard--admin .sa-role { display: none; }
+
+/* ---- navigation ---- */
+.sa-dashboard--admin .sa-nav {
+  gap: 0.25rem;
+  padding: 0.5rem 1rem 1rem;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.sa-dashboard--admin .sa-nav-group { gap: 0.125rem; }
+.sa-dashboard--admin .sa-nav-label {
+  margin: 0;
+  padding: 0.75rem 0.5rem 0.25rem;
+  color: rgba(80, 68, 66, 0.85);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sa-dashboard--admin .sa-nav a {
+  gap: 0.5rem;
+  min-height: 0;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.25rem;
+  color: #504442;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.sa-dashboard--admin .sa-nav a:hover {
+  background: #ebe8e2;
+  color: #1c1c18;
+}
+.sa-dashboard--admin .sa-nav a.active {
+  background: #3e2723;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(43, 27, 23, 0.12);
+}
+.sa-dashboard--admin .sa-nav-icon {
+  width: 20px;
+  height: 20px;
+}
+.sa-dashboard--admin .sa-nav-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---- footer / profile ---- */
+.sa-dashboard--admin .sa-sidebar-footer {
+  margin-top: auto;
+  padding: 1rem;
+  gap: 0.5rem;
+  background: #f7f3ed;
+  border-top: 1px solid rgba(211, 195, 192, 0.2);
+}
+.sa-dashboard--admin .sa-profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.sa-dashboard--admin .sa-profile .who {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.sa-dashboard--admin .sa-profile .av {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 999px;
+  background: #3e2723;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+.sa-dashboard--admin .sa-profile .min {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.sa-dashboard--admin .sa-profile .nm {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1c1c18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sa-dashboard--admin .sa-profile .rl {
+  font-size: 0.6875rem;
+  color: #504442;
+  white-space: nowrap;
+}
+.sa-dashboard--admin .sa-logout-btn {
+  width: auto;
+  min-height: 0;
+  padding: 0.25rem;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #504442;
+}
+.sa-dashboard--admin .sa-logout-btn:hover {
+  background: transparent;
+  border-color: transparent;
+  color: #994626;
+}
+.sa-dashboard--admin .sa-partner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.25rem;
+  font-size: 0.6875rem;
+  color: #827472;
+}
+
+/* ---- mobile drawer close button (light theme) ---- */
+.sa-dashboard--admin .sa-sidebar-close {
+  border-color: rgba(62, 39, 35, 0.15);
+  background: rgba(62, 39, 35, 0.05);
+  color: #3e2723;
+}

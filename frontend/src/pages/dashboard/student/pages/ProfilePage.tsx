@@ -1,11 +1,13 @@
+// =============================================================================
+// Saint Anthony's – Student Dashboard v2 Profile Page
+// Uses dashboard-v2 CSS system (sv-* classes). Preserves all API calls and data logic.
+// =============================================================================
+
 import React, { useEffect, useState } from "react";
 import { LogOut } from "lucide-react";
-import "../../../../styles/dashboard/shared.css";
-import "../../../../styles/dashboard/student.css";
 import { apiRequest } from "../../../../services/api";
 import SkeletonLoader from "../../../../components/SkeletonLoader";
-import { formatDate, initialsOf } from "../utils/studentPortal";
-
+import { formatDate, initialsOf } from "../../student/utils/studentPortal";
 type Props = {
   studentId: number;
   studentName: string;
@@ -100,7 +102,7 @@ export default function ProfilePage({ studentId, studentName }: Props) {
   };
 
   if (loading) return <SkeletonLoader />;
-  if (error) return <div className="sa-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
+  if (error) return <div className="sv-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
   if (!profile) return null;
 
   const p = profile.student;
@@ -108,31 +110,31 @@ export default function ProfilePage({ studentId, studentName }: Props) {
 
   return (
     <>
-      <section className="sa-card sa-card-hover" aria-labelledby="details-h">
-        <div className="sa-card-heading">
+      <div className="sv-student-hero" aria-label="Student profile">
+        <div className="sv-student-photo" aria-hidden="true">{initialsOf(p)}</div>
+        <div className="sv-student-intro">
+          <span className="sv-chip">{String(p.status || "active").toUpperCase()}</span>
+          <h2>{p.full_name}</h2>
+          <p>{[p.program, p.level_number ? `Level ${p.level_number}` : null].filter(Boolean).join(" · ") || "Program not assigned"}</p>
+          <div className="sv-student-meta">
+            <span>Student ID <b>{p.student_number}</b></span>
+            <span>·</span>
+            <span>Department <b>{p.department || "—"}</b></span>
+            <span>·</span>
+            <span>Status <span className="sv-badge success">{p.status}</span></span>
+          </div>
+        </div>
+      </div>
+
+      <section className="sv-card sv-card-hover" aria-labelledby="details-h">
+        <div className="sv-card-heading">
           <div>
             <h3 id="details-h">Profile</h3>
             <p>Your college details. Only phone and email can be edited here.</p>
           </div>
         </div>
 
-        <div className="sa-student-hero sa-card sa-card-hover" aria-label="Student profile">
-          <div className="sa-student-photo" aria-hidden="true">{initialsOf(p)}</div>
-          <div className="sa-student-intro">
-            <span className="sa-chip">{String(p.status || "active").toUpperCase()}</span>
-            <h2>{p.full_name}</h2>
-            <p>{[p.program, p.level_number ? `Level ${p.level_number}` : null].filter(Boolean).join(" · ") || "Program not assigned"}</p>
-            <div className="sa-student-meta">
-              <span>Student ID <b>{p.student_number}</b></span>
-              <span>·</span>
-              <span>Department <b>{p.department || "—"}</b></span>
-              <span>·</span>
-              <span>Status <span className="sa-badge success">{p.status}</span></span>
-            </div>
-          </div>
-        </div>
-
-        <table className="sa-table sa-st-restable" role="region" aria-label="Student profile details">
+        <table className="sv-table sv-st-restable" aria-label="Student profile details">
           <thead>
             <tr>
               <th scope="col">Detail</th>
@@ -167,32 +169,32 @@ export default function ProfilePage({ studentId, studentName }: Props) {
             <tr>
               <td data-label="Detail">Status</td>
               <td data-label="Value">
-                <span className="sa-badge success">{p.status}</span>
+                <span className="sv-badge success">{p.status}</span>
               </td>
             </tr>
             <tr>
               <td data-label="Detail">Email</td>
               <td data-label="Value">
                 {editField === "email" ? (
-                  <div className="sa-st-inline-edit">
+                  <div className="sv-st-inline-edit">
                     <input
-                      className="sa-select"
+                      className="sv-select"
                       value={formValues.email ?? ""}
                       onChange={(e) => setFormValues({ ...formValues, email: e.target.value })}
                       autoFocus
                     />
-                    <div className="sa-inline-actions">
-                      <button type="button" className="sa-button sa-button-primary" onClick={() => handleSave("email")} disabled={saving}>
+                    <div className="sv-inline-actions">
+                      <button type="button" className="sv-button sv-button-primary" onClick={() => handleSave("email")} disabled={saving}>
                         Save
                       </button>
-                      <button type="button" className="sa-button sa-button-outline" onClick={handleCancel}>Cancel</button>
+                      <button type="button" className="sv-button sv-button-outline" onClick={handleCancel}>Cancel</button>
                     </div>
                   </div>
                 ) : (
                   <>
                     {p.email}
                     {editable.includes("email") && (
-                      <button type="button" className="sa-link-button" onClick={() => { setFormValues({ email: p.email ?? "" }); setEditField("email"); }}>
+                      <button type="button" className="sv-link-button" onClick={() => { setFormValues({ email: p.email ?? "" }); setEditField("email"); }}>
                         Edit
                       </button>
                     )}
@@ -204,25 +206,25 @@ export default function ProfilePage({ studentId, studentName }: Props) {
               <td data-label="Detail">Phone</td>
               <td data-label="Value">
                 {editField === "phone" ? (
-                  <div className="sa-st-inline-edit">
+                  <div className="sv-st-inline-edit">
                     <input
-                      className="sa-select"
+                      className="sv-select"
                       value={formValues.phone ?? ""}
                       onChange={(e) => setFormValues({ ...formValues, phone: e.target.value })}
                       autoFocus
                     />
-                    <div className="sa-inline-actions">
-                      <button type="button" className="sa-button sa-button-primary" onClick={() => handleSave("phone")} disabled={saving}>
+                    <div className="sv-inline-actions">
+                      <button type="button" className="sv-button sv-button-primary" onClick={() => handleSave("phone")} disabled={saving}>
                         Save
                       </button>
-                      <button type="button" className="sa-button sa-button-outline" onClick={handleCancel}>Cancel</button>
+                      <button type="button" className="sv-button sv-button-outline" onClick={handleCancel}>Cancel</button>
                     </div>
                   </div>
                 ) : (
                   <>
                     {p.phone}
                     {editable.includes("phone") && (
-                      <button type="button" className="sa-link-button" onClick={() => { setFormValues({ phone: p.phone ?? "" }); setEditField("phone"); }}>
+                      <button type="button" className="sv-link-button" onClick={() => { setFormValues({ phone: p.phone ?? "" }); setEditField("phone"); }}>
                         Edit
                       </button>
                     )}
@@ -241,23 +243,23 @@ export default function ProfilePage({ studentId, studentName }: Props) {
           </tbody>
         </table>
 
-        <p className="sa-st-note">
+        <p className="sv-footnote">
           Corrections to your name, program, department or other official details cannot be made here — please contact
           the registrar's office to request those changes.
         </p>
       </section>
 
       {editable.includes("password") && (
-        <section className="sa-card sa-card-hover" aria-labelledby="password-h">
-          <div className="sa-card-heading">
+        <section className="sv-card sv-card-hover" aria-labelledby="password-h">
+          <div className="sv-card-heading">
             <div>
               <h3 id="password-h">Change password</h3>
               <p>Minimum 8 characters.</p>
             </div>
           </div>
-          <div className="sa-st-inline-edit">
+          <div className="sv-st-inline-edit">
             <input
-              className="sa-select"
+              className="sv-select"
               type={passwordVisible ? "text" : "password"}
               value={formValues.password ?? ""}
               onChange={(e) => setFormValues({ ...formValues, password: e.target.value })}
@@ -266,32 +268,32 @@ export default function ProfilePage({ studentId, studentName }: Props) {
             />
             <button
               type="button"
-              className="sa-link-button"
+              className="sv-link-button"
               onClick={() => setPasswordVisible(!passwordVisible)}
             >
               {passwordVisible ? "Hide" : "Show"}
             </button>
-            <div className="sa-inline-actions">
-              <button type="button" className="sa-button sa-button-primary" onClick={() => handleSave("password")} disabled={saving}>
+            <div className="sv-inline-actions">
+              <button type="button" className="sv-button sv-button-primary" onClick={() => handleSave("password")} disabled={saving}>
                 Change password
               </button>
-              <button type="button" className="sa-button sa-button-outline" onClick={handleCancel}>Cancel</button>
+              <button type="button" className="sv-button sv-button-outline" onClick={handleCancel}>Cancel</button>
             </div>
           </div>
         </section>
       )}
 
       {saveMessage && (
-        <div className={`sa-alert-panel ${saveMessage.kind === "ok" ? "sa-st-ok" : "sa-st-bad"}`}>
+        <div className={`sv-alert-panel ${saveMessage.kind === "ok" ? "sv-st-ok" : "sv-st-bad"}`}>
           {saveMessage.text}
         </div>
       )}
 
-      <section className="sa-card sa-card-hover" aria-labelledby="logout-h">
-        <div className="sa-card-heading">
+      <section className="sv-card sv-card-hover" aria-labelledby="logout-h">
+        <div className="sv-card-heading">
           <div><h3 id="logout-h">Account</h3><p>Sign out of the student portal.</p></div>
         </div>
-        <button type="button" className="sa-logout-btn" onClick={() => {
+        <button type="button" className="sv-logout-btn" onClick={() => {
           localStorage.removeItem("collegeAuthToken");
           localStorage.removeItem("collegeUser");
           sessionStorage.removeItem("collegeSessionToken");

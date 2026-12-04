@@ -1,10 +1,12 @@
+// =============================================================================
+// Saint Anthony's – Student Dashboard v2 Timetable Page
+// Uses dashboard-v2 CSS system (sv-* classes). Preserves all API calls and data logic.
+// =============================================================================
+
 import React, { useEffect, useState } from "react";
-import "../../../../styles/dashboard/shared.css";
-import "../../../../styles/dashboard/student.css";
 import { apiRequest } from "../../../../services/api";
 import SkeletonLoader from "../../../../components/SkeletonLoader";
-import { StudentTimetableResponse, formatTimeRange, statusTone } from "../utils/studentPortal";
-
+import { StudentTimetableResponse, formatTimeRange, statusTone } from "../../student/utils/studentPortal";
 type Props = {
   studentId: number;
   studentName: string;
@@ -37,7 +39,7 @@ export default function TimetablePage({ studentId, studentName }: Props) {
   }, []);
 
   if (loading) return <SkeletonLoader />;
-  if (error) return <div className="sa-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
+  if (error) return <div className="sv-alert-panel"><strong>Live data unavailable:</strong> {error}</div>;
   if (!data) return null;
 
   const entriesByDay: Record<number, NonNullable<StudentTimetableResponse["entries"]>[number][]> = {};
@@ -48,8 +50,8 @@ export default function TimetablePage({ studentId, studentName }: Props) {
 
   return (
     <>
-      <section className="sa-card" aria-labelledby="tt-h">
-        <div className="sa-card-heading">
+      <section className="sv-card" aria-labelledby="tt-h">
+        <div className="sv-card-heading">
           <div>
             <h3 id="tt-h">Timetable</h3>
             <p>Your weekly class schedule for the current term.</p>
@@ -57,36 +59,36 @@ export default function TimetablePage({ studentId, studentName }: Props) {
         </div>
 
         {data.entries.length === 0 ? (
-          <p className="sa-st-empty">No timetable entries have been scheduled for your courses yet.</p>
+          <p className="sv-empty">No timetable entries have been scheduled for your courses yet.</p>
         ) : (
-          <div className="sa-st-timetable-wrap">
-            <div className="sa-st-week">
+          <div className="sv-st-timetable-wrap">
+            <div className="sv-st-week">
               {DAYS.map((day, i) => {
                 const weekday = i + 1;
                 const dayEntries = entriesByDay[weekday] ?? [];
                 const isToday = weekday === new Date().getDay() || weekday === ((new Date().getDay() + 6) % 7) + 1;
                 return (
-                  <section key={day} className={`sa-st-weekcol${isToday ? " is-today" : ""}`}>
+                  <section key={day} className={`sv-st-weekcol${isToday ? " is-today" : ""}`}>
                     <header>
                       <b>{day}</b>
                       <span>{dayEntries.length} class{dayEntries.length === 1 ? "" : "es"}</span>
                     </header>
-                    <div className="sa-st-weekitems">
+                    <div className="sv-st-weekitems">
                       {dayEntries.length === 0 ? (
-                        <p className="sa-st-none">No classes</p>
+                        <p className="sv-empty">No classes</p>
                       ) : (
                         dayEntries.map((entry) => (
                           <article
                             key={entry.id}
-                            className={`sa-st-chip${isToday ? " is-selected" : ""}`}
+                            className={`sv-st-chip${isToday ? " is-selected" : ""}`}
                           >
-                            <span className="sa-st-chip-time">{formatTimeRange(entry.starts_at, entry.ends_at)}</span>
-                            <span className="sa-st-chip-title">
+                            <span className="sv-st-chip-time">{formatTimeRange(entry.starts_at, entry.ends_at)}</span>
+                            <span className="sv-st-chip-title">
                               <strong>{entry.course_code}</strong>
                               <span>{entry.course_title}</span>
                             </span>
-                            <span className="sa-st-chip-room">{entry.room || "Room TBA"}</span>
-                            <span className={`sa-badge ${statusTone(entry.status)}`}>{entry.status}</span>
+                            <span className="sv-st-chip-room">{entry.room || "Room TBA"}</span>
+                            <span className={`sv-badge ${statusTone(entry.status)}`}>{entry.status}</span>
                           </article>
                         ))
                       )}
@@ -99,14 +101,14 @@ export default function TimetablePage({ studentId, studentName }: Props) {
         )}
       </section>
 
-      <section className="sa-card" aria-labelledby="list-h">
-        <div className="sa-card-heading">
+      <section className="sv-card" aria-labelledby="list-h">
+        <div className="sv-card-heading">
           <div><h3 id="list-h">All classes (chronological)</h3><p>Ordered by day and start time.</p></div>
         </div>
         {data.entries.length === 0 ? (
-          <p className="sa-st-empty">No timetable entries to display.</p>
+          <p className="sv-empty">No timetable entries to display.</p>
         ) : (
-          <table className="sa-table sa-st-restable" role="region" aria-label="Timetable entries">
+          <table className="sv-table sv-st-restable" aria-label="Timetable entries">
             <thead>
               <tr>
                 <th scope="col">Day</th>
@@ -122,12 +124,12 @@ export default function TimetablePage({ studentId, studentName }: Props) {
                   <td data-label="Day">{DAYS[e.weekday - 1]}</td>
                   <td data-label="Course">
                     <strong>{e.course_code}</strong>
-                    <small className="sa-st-block">{e.course_title}</small>
+                    <small className="sv-st-block">{e.course_title}</small>
                   </td>
                   <td data-label="Time">{formatTimeRange(e.starts_at, e.ends_at)}</td>
                   <td data-label="Room">{e.room || "Room TBA"}</td>
                   <td data-label="Status">
-                    <span className={`sa-badge ${statusTone(e.status)}`}>{e.status}</span>
+                    <span className={`sv-badge ${statusTone(e.status)}`}>{e.status}</span>
                   </td>
                 </tr>
               ))}

@@ -1,5 +1,10 @@
+// =============================================================================
+// Saint Anthony's – Student Dashboard v2
+// New shell for student dashboard using dashboard-v2 CSS system.
+// Preserves all existing API calls, data flow, and DashboardShell component.
+// =============================================================================
+
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   BarChart3,
   BookOpenText,
@@ -8,14 +13,13 @@ import {
   FileText,
   GraduationCap,
   House,
-  LogOut,
+  LayoutDashboard,
   Megaphone,
   UserRound,
 } from "lucide-react";
-import "../../../styles/dashboard/shared.css";
-import "../../../styles/dashboard/student.css";
 import { apiRequest } from "../../../services/api";
-import SkeletonLoader from "../../../components/SkeletonLoader";
+import "../../../styles/dashboard-v2/index.css";
+import StudentDashboardShell, { ShellNavGroup } from "../shared/StudentDashboardShell";
 import { StudentHomeResponse, StudentTab } from "./utils/studentPortal";
 import HomePage from "./pages/HomePage";
 import CoursesPage from "./pages/CoursesPage";
@@ -27,21 +31,16 @@ import AnnouncementsPage from "./pages/AnnouncementsPage";
 import TranscriptPage from "./pages/TranscriptPage";
 import ProfilePage from "./pages/ProfilePage";
 
-const NAV: Array<{ id: StudentTab; label: string; icon: React.ReactNode }> = [
-  { id: "home", label: "Home", icon: <House size={15} /> },
-  { id: "courses", label: "My courses", icon: <BookOpenText size={15} /> },
-  { id: "grades", label: "Grades", icon: <BarChart3 size={15} /> },
-  { id: "attendance", label: "Attendance", icon: <ClipboardCheck size={15} /> },
-  { id: "timetable", label: "Timetable", icon: <CalendarDays size={15} /> },
-  { id: "exams", label: "Exams", icon: <FileText size={15} /> },
-  { id: "announcements", label: "Announcements", icon: <Megaphone size={15} /> },
-  { id: "transcript", label: "Transcript", icon: <GraduationCap size={15} /> },
-  { id: "profile", label: "Profile", icon: <UserRound size={15} /> },
+const NAV_GROUPS: Array<ShellNavGroup<StudentTab>> = [
+  {
+    items: [
+      { id: "home", label: "Overview", icon: <LayoutDashboard size={16} /> },
+      { id: "grades", label: "Grade Report", icon: <FileText size={16} /> },
+      { id: "attendance", label: "Schedule & Attendance", icon: <CalendarDays size={16} /> },
+      { id: "courses", label: "Learning Resources", icon: <BookOpenText size={16} /> },
+    ],
+  },
 ];
-
-const TAB_LABELS: Record<StudentTab, string> = Object.fromEntries(
-  NAV.map((item) => [item.id, item.label]),
-) as Record<StudentTab, string>;
 
 const TAB_INTRO: Record<StudentTab, string> = {
   home: "Your classes, results and notices at a glance.",
@@ -60,8 +59,6 @@ export default function StudentDashboard() {
   const [home, setHome] = useState<StudentHomeResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
     let active = true;
@@ -88,26 +85,27 @@ export default function StudentDashboard() {
     };
   }, []);
 
-  const handleLogout = () => {
-    localStorage.removeItem("collegeAuthToken");
-    localStorage.removeItem("collegeUser");
-    sessionStorage.removeItem("collegeSessionToken");
-    sessionStorage.removeItem("collegeUser");
-    navigate("/login", { replace: true });
-  };
-
-  const selectTab = (next: StudentTab) => {
-    setTab(next);
-    setIsSidebarOpen(false);
-  };
+  const selectTab = (next: StudentTab) => setTab(next);
 
   const studentId = home?.student.id ?? null;
   const studentName = home?.student.full_name ?? "Student";
   const eyebrow = home?.term ? `Student Portal / ${home.term.academic_year}` : "Student Portal";
+  const unreadCount = home?.totals?.unread_announcements ?? 0;
+
+  const navGroups: Array<ShellNavGroup<StudentTab>> = [
+    {
+      items: [
+        { id: "home", label: "Overview", icon: <LayoutDashboard size={16} /> },
+        { id: "grades", label: "Grade Report", icon: <FileText size={16} /> },
+        { id: "attendance", label: "Schedule & Attendance", icon: <CalendarDays size={16} /> },
+        { id: "courses", label: "Learning Resources", icon: <BookOpenText size={16} /> },
+      ],
+    },
+  ];
 
   const renderPage = () => {
     if (tab === "home") {
-      if (!home) return <div className="sa-alert-panel">Your dashboard could not load.</div>;
+      if (!home) return <div className="sv-alert-panel">Your dashboard could not load.</div>;
       return <HomePage data={home} onNavigate={selectTab} />;
     }
     if (tab === "courses") return <CoursesPage />;
@@ -122,115 +120,22 @@ export default function StudentDashboard() {
   };
 
   return (
-    <div className="sa-dashboard sa-student">
-      <aside
-        className={`sa-sidebar ${isSidebarOpen ? "is-open" : ""}`}
-        aria-expanded={isSidebarOpen}
-        aria-label="Student sidebar navigation"
-      >
-        <div className="sa-sidebar-header">
-          <div className="sa-brand">
-            <div className="sa-crest">
-              <img
-                src="/images/college-logo.png"
-                alt="Saint Anthony's College"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = "none";
-                }}
-              />
-            </div>
-            <div>
-              <strong>Saint Anthony's</strong>
-              <span>Technical & Vocational College</span>
-            </div>
-          </div>
-          <button
-            type="button"
-            className="sa-sidebar-close"
-            aria-label="Close navigation"
-            onClick={() => setIsSidebarOpen(false)}
-          >
-            ×
-          </button>
-        </div>
-        <div className="sa-role">Student Portal</div>
-        <nav className="sa-nav">
-          {NAV.map((item) => (
-            <a
-              key={item.id}
-              className={tab === item.id ? "active" : ""}
-              href={`#${item.id}`}
-              aria-current={tab === item.id ? "page" : undefined}
-              onClick={() => selectTab(item.id)}
-            >
-              <span className="sa-nav-icon">{item.icon}</span> {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="sa-sidebar-logout">
-          <button type="button" className="sa-logout-btn" onClick={handleLogout}>
-            <LogOut size={14} /> Logout
-          </button>
-        </div>
-        <div className="sa-sidebar-bottom">
-          <div className="sa-help-icon">?</div>
-          <div>
-            <strong>Student support</strong>
-            <span>Academic help desk</span>
-          </div>
-          <span className="sa-chevron">›</span>
-        </div>
-      </aside>
-
-      <main className="sa-main">
-        <header className="sa-topbar">
-          <button
-            type="button"
-            className="sa-mobile-menu-toggle"
-            aria-label={isSidebarOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={isSidebarOpen}
-            onClick={() => setIsSidebarOpen((open) => !open)}
-          >
-            ☰
-          </button>
-          <div className="sa-breadcrumb">
-            Student Portal <span>/</span> {TAB_LABELS[tab]}
-          </div>
-          <div className="sa-topbar-end">
-            <span className="sa-topbar-name">{studentName}</span>
-            <span className="sa-topbar-role">
-              <span className="sa-topbar-role-pip" aria-hidden="true"></span>
-              Student
-            </span>
-            <a
-              href="/"
-              className="sa-topbar-collegelink"
-              aria-label="Go to college website"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ← College website
-            </a>
-          </div>
-        </header>
-
-        <section className="sa-content">
-          {error && (
-            <div className="sa-alert-panel">
-              <strong>Live data unavailable:</strong> {error}
-            </div>
-          )}
-          <div className="sa-page-heading">
-            <div>
-              <div className="sa-eyebrow">{eyebrow}</div>
-              <h1>{TAB_LABELS[tab]}</h1>
-              <p>{TAB_INTRO[tab]}</p>
-            </div>
-            <div className="sa-heading-actions" />
-          </div>
-          {loading ? <SkeletonLoader /> : renderPage()}
-        </section>
-      </main>
-    </div>
+    <StudentDashboardShell
+      roleLabel="Student portal"
+      roleBadge="Student"
+      eyebrow={eyebrow}
+      groups={navGroups}
+      activeId={tab}
+      onSelect={selectTab}
+      description={TAB_INTRO[tab]}
+      userName={home?.student.full_name ?? null}
+      supportTitle="Student support"
+      supportCaption="Academic help desk"
+      error={error}
+      loading={loading}
+      unreadCount={unreadCount}
+    >
+      {renderPage()}
+    </StudentDashboardShell>
   );
 }
