@@ -1,12 +1,4 @@
-﻿/* =========================================================
-   Saint Anthony's Technical and Vocational College
-   Homepage & Global Layout Styles
-   Institutional Palette — Warm Clay & Terracotta:
-   Deep Espresso (#3E2723) · Warm Terracotta (#B85D3B)
-   Golden Ochre (#E09F3E) · Warm Cream (#FAF6F0) · Dark Umber (#2B1B17)
-   ========================================================= */
-
-/* Common Buttons */
+﻿/* Common Buttons */
 .button {
   display: inline-flex;
   align-items: center;
@@ -79,105 +71,195 @@
 /* =========================================================
    5.1 Institutional Hero Section Styles
    ========================================================= */
-.institutional-hero {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+.home-main .institutional-hero {
+  padding-block: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(520px, 68vh, 660px);
   border-bottom: 1px solid var(--hairline);
 }
 
-.institutional-hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
-}
-
-.hero-text-column {
+.hero-left-panel {
+  position: relative;
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  padding-left: max(var(--gutter), calc((100vw - var(--measure)) / 2));
+  padding-right: clamp(2rem, 4.5vw, 4rem);
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, rgba(20, 54, 86, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 54, 86, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-.hero-eyebrow-wrap {
-  margin-bottom: 0.5rem;
+.hero-seal-watermark {
+  position: absolute;
+  bottom: -2rem;
+  left: max(0.5rem, calc((100vw - var(--measure)) / 2 - 2.5rem));
+  width: 17rem;
+  height: 17rem;
+  object-fit: contain;
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.hero-left-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.hero-eyebrow-line {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  border-bottom: 1.5px solid var(--navy);
+  padding-bottom: 0.3rem;
+  margin-bottom: 1.15rem;
+}
+
+.hero-left-content .hero-headline {
+  margin: 0 0 1.15rem 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-headline-accent {
+  color: var(--navy);
+  border-bottom: 3px solid var(--navy);
+  padding-bottom: 0.04em;
 }
 
 .hero-lead {
-  margin-bottom: 1rem;
-  max-width: 38rem;
+  margin: 0 0 1.65rem 0;
+  color: var(--ink-secondary);
+  max-width: 32rem;
 }
 
 .hero-cta-group {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.875rem;
   flex-wrap: wrap;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
-.hero-proof-bar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--hairline);
-}
-
-.proof-item {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
+.hero-cta-primary {
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  padding: 0.75rem 1.35rem;
 }
 
-.proof-icon {
-  color: var(--terracotta);
+.hero-cta-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(20, 54, 86, 0.16);
+}
+
+.hero-laurel-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+  align-items: center;
+}
+
+.hero-laurel-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.65rem 0.75rem;
+  color: var(--muted);
+}
+
+.hero-laurel-badge.is-featured {
+  color: var(--navy);
+}
+
+.laurel-wreath {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero-laurel-badge.is-featured .laurel-wreath {
+  opacity: 0.85;
+  color: var(--gold);
+}
+
+.laurel-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: 7.5rem;
+}
+
+.laurel-icon {
   flex-shrink: 0;
 }
 
-.proof-divider {
-  color: var(--hairline-strong);
+.hero-laurel-badge.is-featured .laurel-icon {
+  color: var(--gold);
 }
 
-.hero-image-frame {
+.laurel-text {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--ink-secondary);
+}
+
+.hero-laurel-badge.is-featured .laurel-text {
+  color: var(--navy);
+}
+
+.hero-right-panel {
   position: relative;
-  border-radius: var(--r-md);
+  min-height: clamp(320px, 45vw, 640px);
   overflow: hidden;
-  border: 1px solid var(--hairline-strong);
-  box-shadow: 0 4px 16px rgba(62, 39, 35, 0.08);
-  background: var(--paper);
+  background: var(--navy-deep);
 }
 
 .hero-primary-photo {
-  width: 100%;
-  height: clamp(320px, 36vw, 440px);
-  object-fit: cover;
-}
-
-.hero-photo-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 0.875rem 1.25rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(62, 39, 35, 0.92) 50%, var(--navy) 100%);
-  color: #ffffff;
-}
-
-.caption-tag {
   display: block;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #f4c97a;
-  margin-bottom: 0.2rem;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.caption-text {
-  font-size: 0.875rem;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.9);
+@keyframes heroFadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-left-content {
+    animation: heroFadeRise 480ms var(--spring) both;
+  }
 }
 
 /* =========================================================
@@ -1614,21 +1696,34 @@
   margin-top: 0.75rem;
 }
 
-.social-link {
+.footer .social-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--r-sm);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   transition: all var(--spring-t);
 }
 
-.social-link:hover {
+.footer .social-link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.footer .social-link:hover,
+.footer .social-link:focus-visible {
   border-color: #ffffff;
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--navy);
+}
+
+.footer .social-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
 
 .footer-bottom {

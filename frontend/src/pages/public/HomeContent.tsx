@@ -26,6 +26,7 @@ import { photos, studentTestimonials, impactMetrics } from "../../data/content";
 import { getLocaleAwarePath, getLocaleFromPathname } from '../../i18n/locale';
 import { messages } from '../../i18n/messages';
 import churchLogo from "../../assets/images/church-logo.png";
+import collegeLogo from "../../assets/images/college-logo.png";
 import crsLogo from "../../assets/images/crs-logo.png";
 
 export type ProgramItem = {
@@ -103,66 +104,75 @@ export default function HomeContent({
       <main className="home-main">
         {/* =========================================================
             5.1 Institutional Hero Section
-            Two-column editorial hero: Main campus photo + strong typography
+            Full-bleed 50/50 institutional split: Left editorial + laurels, Right campus photo
             ========================================================= */}
         <section className="institutional-hero">
-          <div className="wrap institutional-hero-grid">
-            <div className="hero-text-column">
-              <div className="hero-eyebrow-wrap">
-                <Eyebrow>{copy.eyebrow}</Eyebrow>
+          <div className="hero-left-panel">
+            <img
+              src={collegeLogo}
+              alt=""
+              aria-hidden="true"
+              className="hero-seal-watermark"
+            />
+            <div className="hero-left-content">
+              <div className="hero-eyebrow-line">
+                <span>{copy.eyebrow}</span>
               </div>
-              <h1 className="hero-headline">{copy.heroTitle}</h1>
+
+              <h1 className="hero-headline">
+                {copy.heroTitle}{' '}
+                <span className="hero-headline-accent">
+                  {copy.heroTitleAccent}
+                </span>
+              </h1>
+
               <p className="hero-lead">{copy.heroText}</p>
 
               <div className="hero-cta-group">
                 <a
-                  className="button button-navy"
+                  className="button button-navy hero-cta-primary"
                   href={getLocaleAwarePath('/programs', locale)}
                 >
                   <span>{copy.ctaPrograms}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <a
                   className="button button-outline"
                   href={getLocaleAwarePath('/how-to-apply', locale)}
                 >
                   <span>{copy.ctaApply}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <ArrowRight size={15} aria-hidden="true" />
                 </a>
               </div>
 
-              {/* Institutional Proof Points */}
-              <div className="hero-proof-bar" role="list" aria-label="Institutional highlights">
-                <div className="proof-item" role="listitem">
-                  <Award size={18} className="proof-icon" aria-hidden="true" />
-                  <span>{copy.heroBadge1}</span>
-                </div>
-                <div className="proof-divider" aria-hidden="true">|</div>
-                <div className="proof-item" role="listitem">
-                  <Wrench size={18} className="proof-icon" aria-hidden="true" />
-                  <span>{copy.heroBadge2}</span>
-                </div>
-                <div className="proof-divider" aria-hidden="true">|</div>
-                <div className="proof-item" role="listitem">
-                  <ShieldCheck size={18} className="proof-icon" aria-hidden="true" />
-                  <span>{copy.heroBadge3}</span>
-                </div>
+              <div className="hero-laurel-row" role="list" aria-label="Institutional highlights">
+                {[
+                  { label: copy.heroBadge1, Icon: Award, featured: false },
+                  { label: copy.heroBadge2, Icon: Wrench, featured: true },
+                  { label: copy.heroBadge3, Icon: ShieldCheck, featured: false },
+                ].map(({ label, Icon, featured }, idx) => (
+                  <div
+                    key={idx}
+                    className={`hero-laurel-badge${featured ? ' is-featured' : ''}`}
+                    role="listitem"
+                  >
+                    
+                    <div className="laurel-inner">
+                      <Icon size={15} className="laurel-icon" aria-hidden="true" />
+                      <span className="laurel-text">{label}</span>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
+          </div>
 
-            <div className="hero-image-column">
-              <div className="hero-image-frame">
-                <img
-                  src={photos.hero}
-                  alt="Student engaged in hands-on automotive repair training in the college workshop"
-                  className="hero-primary-photo"
-                />
-                <div className="hero-photo-caption">
-                  <span className="caption-tag">Main Campus</span>
-                  <p className="caption-text">Emdibir, Gurage Zone.</p>
-                </div>
-              </div>
-            </div>
+          <div className="hero-right-panel">
+            <img
+              src={photos.hero}
+              alt="Student engaged in hands-on automotive repair training in the college workshop"
+              className="hero-primary-photo"
+            />
           </div>
         </section>
 

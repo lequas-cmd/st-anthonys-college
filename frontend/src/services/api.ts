@@ -1,8 +1,8 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
 
 const getStoredToken = (): string | null =>
-  (typeof localStorage !== 'undefined' && localStorage.getItem('collegeAuthToken')) ??
-  (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('collegeSessionToken')) ??
+  (typeof localStorage !== 'undefined' ? localStorage.getItem('collegeAuthToken') : null) ??
+  (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('collegeSessionToken') : null) ??
   null
 
 /** Typed fetch wrapper for requests to the college backend API. */

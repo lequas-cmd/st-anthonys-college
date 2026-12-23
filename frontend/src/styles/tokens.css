@@ -9,45 +9,46 @@
    ========================================================= */
 
 :root {
-  /* Institutional Color System — Warm Clay & Terracotta */
+  /* Institutional Color System — Celestial Blue & Slate */
 
-  /* Primary: Deep Espresso — headers, footer, structural anchors */
-  --navy: #3E2723;
-  --navy-deep: #2a1a17;
-  --navy-light: #5d3b34;
-  --navy-surface: #3a2320;
-  --navy2: #4a2e28;
-  --navy-soft: rgba(62, 39, 35, 0.06);
-  --navy-border: rgba(62, 39, 35, 0.14);
+  /* Primary: Deep Midnight Navy — headers, footer, structural anchors */
+  --navy: #143656;
+  --navy-deep: #0B1F33;
+  --navy-light: #22507A;
+  --navy-surface: #112E49;
+  --navy2: #1A4369;
+  --navy-soft: rgba(20, 54, 86, 0.06);
+  --navy-border: rgba(20, 54, 86, 0.14);
 
-  /* Surface: Warm Cream — replaces stark white */
+  /* Surface: Cool Mist & Ice — replaces warm cream */
   --paper: #ffffff;
-  --surface: #FAF6F0;
-  --surface-2: #f3ece3;
-  --surface-3: #e9ded3;
-  --surface-alt: #ede4d8;
+  --surface: #F4F8FB;
+  --surface-2: #EBF2F7;
+  --surface-3: #DFEAEF;
+  --surface-alt: #E5EEF5;
 
-  /* Text: Dark Umber — high readability on cream */
-  --ink: #2B1B17;
-  --ink-secondary: #4a3028;
-  --muted: #7a5c52;
-  --muted-light: #9e7a6e;
+  /* Text: Neutral Near-Black & Charcoal — crisp readability without blue tint */
+  --ink: #141414;
+  --ink-secondary: #2B2B2B;
+  --muted: #525252;
+  --muted-light: #737373;
 
-  --line: rgba(62, 39, 35, 0.12);
-  --hairline: #d9c9be;
-  --hairline-soft: #e8dbd4;
-  --hairline-strong: #c4afa5;
+  --line: rgba(20, 54, 86, 0.12);
+  --hairline: #C7D7E4;
+  --hairline-soft: #DCE7F0;
+  --hairline-strong: #AEC3D4;
 
-  /* Secondary: Warm Terracotta — subheadings, borders, story highlights */
-  --terracotta: #B85D3B;
-  --terracotta-dark: #9a4a2c;
-  --terracotta-light: #fdf0ea;
+  /* Secondary: Celestial Blue — subheadings, borders, story highlights (replaces --terracotta) */
+  --terracotta: #21689C;
+  --terracotta-dark: #19527D;
+  --terracotta-light: #E8F3FA;
 
-  /* Accent: Golden Ochre — high-contrast action buttons */
-  --gold: #c48a2e;
-  --gold-warm: #E09F3E;
-  --gold-light: #fdf5e6;
-  --focus: #3E2723;
+  /* Accent: Warm Amber Gold — high-contrast action buttons & complementary spark */
+  --gold: #D99226;
+  --gold-warm: #E5A538;
+  --gold-light: #FDF6E9;
+  --focus: #21689C;
+
 
   /* Typography */
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -63,7 +64,7 @@
   --text-xl: 1.125rem;
   --heading-sm: clamp(1.125rem, 1.8vw, 1.35rem);
   --heading-md: clamp(1.46rem, 2.5vw, 2rem);
-  --heading-lg: clamp(1.8rem, 3.6vw, 2.59rem);
+  --heading-lg: clamp(1.6rem, 3.4vw, 2.29rem);
   --heading-hero: clamp(2rem, 3.68vw, 2.48rem);
 
   --body-leading: 1.6;
@@ -80,7 +81,7 @@
   --measure: 65rem;
   --chrome-measure: 80rem; /* top bar + header container */
   --gutter: 0.84rem;
-  --section-space: clamp(2.7rem, 4.5vw, 4.05rem);
+  --section-space: clamp(2.5rem, 4.25vw, 3.85rem);
   --section-space-compact: clamp(1.8rem, 3.15vw, 2.7rem);
   --content-gap: clamp(0.9rem, 1.8vw, 1.58rem);
   --topline-h: 2.25rem;

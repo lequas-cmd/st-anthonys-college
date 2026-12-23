@@ -128,8 +128,6 @@ a.topline-item:hover {
   border-radius: var(--r-sm);
   display: grid;
   place-items: center;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
   overflow: hidden;
   flex-shrink: 0;
   box-shadow: 0 1px 2px rgba(62, 39, 35, 0.08);
@@ -225,9 +223,17 @@ a.topline-item:hover {
 }
 
 .nav-link:hover,
+.nav-link:focus-visible,
 .nav-link.active {
   color: var(--navy);
   background: var(--surface-2);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 .nav-link.active {

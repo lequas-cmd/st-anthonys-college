@@ -9,6 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tabler/core": "^1.8.1",
+    "@tabler/icons-react": "^3.55.0",
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",

@@ -95,6 +95,344 @@
   flex-shrink: 0;
 }
 
+/* History & Milestones Timeline Carousel */
+.about-milestones-section {
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.milestones-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.milestones-heading-copy .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.milestones-heading-copy h2 {
+  margin-bottom: 0.45rem;
+}
+
+.milestones-lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96875rem;
+  max-width: 40rem;
+}
+
+.milestones-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.milestones-counter {
+  margin-right: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.milestone-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--navy);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.milestone-ctrl-btn:hover {
+  background: var(--terracotta-light);
+  border-color: var(--terracotta);
+  color: var(--terracotta-dark);
+}
+
+.milestones-track-wrap {
+  position: relative;
+  margin-bottom: 1.75rem;
+  padding-top: 0.5rem;
+}
+
+.milestones-track-line {
+  position: absolute;
+  top: 1.125rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 2px;
+  background: var(--hairline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.milestones-track-fill {
+  height: 100%;
+  background: var(--terracotta);
+  transition: width 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.milestones-markers {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.milestone-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.milestone-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--hairline-strong);
+  background: var(--paper);
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.milestone-marker.is-passed .milestone-dot {
+  border-color: var(--terracotta);
+  background: var(--terracotta-light);
+}
+
+.milestone-marker.is-active .milestone-dot {
+  border-color: var(--terracotta);
+  background: var(--terracotta);
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(33, 104, 156, 0.16);
+}
+
+.milestone-year-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.milestone-marker.is-active {
+  color: var(--navy);
+}
+
+.milestone-marker:hover {
+  color: var(--terracotta-dark);
+}
+
+.milestones-viewport {
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: 0 6px 24px rgba(20, 54, 86, 0.06);
+}
+
+.milestones-slides {
+  display: grid;
+}
+
+.milestone-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(20px, 0, 0);
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 850ms;
+}
+
+.about-milestones-section[data-direction="-1"] .milestone-slide.is-idle {
+  transform: translate3d(-20px, 0, 0);
+}
+
+.milestone-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.milestone-slide.is-exiting {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(-20px, 0, 0);
+  transition:
+    opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 850ms;
+}
+
+.about-milestones-section[data-direction="-1"] .milestone-slide.is-exiting {
+  transform: translate3d(20px, 0, 0);
+}
+
+.milestone-slide-card {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: stretch;
+  height: 100%;
+}
+
+.milestone-photo-frame {
+  position: relative;
+  margin: 0;
+  background: var(--surface-2);
+  border-right: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.milestone-photo {
+  width: 100%;
+  height: clamp(260px, 32vw, 390px);
+  object-fit: cover;
+  filter: sepia(12%) contrast(1.03);
+  transform: scale(1) translate3d(0, 0, 0);
+  transform-origin: center center;
+}
+
+@keyframes milestoneKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-0.5%, -0.25%, 0);
+  }
+}
+
+.milestone-slide.is-active .milestone-photo {
+  will-change: transform;
+  animation: milestoneKenBurns 6.8s ease-out forwards;
+}
+
+.about-milestones-section.is-motion-paused .milestone-slide.is-active .milestone-photo {
+  animation-play-state: paused;
+}
+
+.milestone-photo-year {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--r-sm);
+  background: rgba(20, 54, 86, 0.9);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.milestone-photo-caption {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--hairline);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.78125rem;
+  line-height: 1.4;
+}
+
+.milestone-slide-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  background: var(--paper);
+}
+
+.milestone-slide-body > * {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.milestone-slide.is-active .milestone-slide-body > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 80ms;
+}
+
+.milestone-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+}
+
+.milestone-era-pill {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-sm);
+  background: var(--terracotta-light);
+  color: var(--terracotta-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.milestone-date-text {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.milestone-slide-title {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  margin-bottom: 0.75rem;
+}
+
+.milestone-slide-desc {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.96875rem;
+  line-height: 1.65;
+}
+
+.milestone-slide-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.milestone-step-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
 /* Mission & Vision */
 .about-mission-section {
   background: var(--surface-2);

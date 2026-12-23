@@ -14,7 +14,7 @@
   font-size: var(--heading-hero);
   line-height: var(--heading-leading);
   letter-spacing: -0.025em;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--navy);
   text-wrap: balance;
 }
@@ -121,7 +121,7 @@
 .value-card p {
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: var(--muted);
+  color: var(--ink-secondary);
 }
 
 /* Testimonial & Quote Typography */

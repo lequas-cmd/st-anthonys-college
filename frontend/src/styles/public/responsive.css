@@ -18,6 +18,24 @@
 
 /* Tablet Layout (<= 920px) */
 @media (max-width: 920px) {
+  .home-main .institutional-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-left-panel {
+    padding-inline: var(--gutter);
+    padding-block: clamp(2.25rem, 5vw, 3.25rem);
+  }
+
+  .hero-left-content {
+    max-width: 100%;
+  }
+
+  .hero-right-panel {
+    min-height: clamp(260px, 48vw, 380px);
+  }
+
   .institutional-hero-grid,
   .who-we-are-grid,
   .impact-grid,
@@ -26,6 +44,7 @@
   .news-events-split-grid,
   .admissions-teaser-card,
   .about-story-grid,
+  .milestone-slide-card,
   .about-approach-grid,
   .community-commitment-grid,
   .tvet-intro-card,
@@ -95,13 +114,12 @@
     text-align: center;
   }
 
-  .hero-proof-bar {
-    flex-direction: column;
-    align-items: flex-start;
+  .hero-laurel-row {
+    grid-template-columns: 1fr;
     gap: 0.5rem;
   }
 
-  .proof-divider {
+  .hero-seal-watermark {
     display: none;
   }
 
@@ -167,6 +185,38 @@
     overflow-x: auto;
     padding-bottom: 0.25rem;
   }
+
+  .milestones-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .milestones-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .milestone-ctrl-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .milestones-track-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+  }
+
+  .milestones-track-line,
+  .milestones-markers {
+    min-width: 520px;
+  }
+
+  .milestone-photo-frame {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
 }
 
 /* Reduced motion accessibility */
@@ -174,6 +224,21 @@
   .program-card:hover,
   .news-card:hover,
   .doc-photo-card:hover {
+    transform: none;
+  }
+
+  .milestone-slide,
+  .milestone-slide.is-active,
+  .milestone-slide.is-exiting,
+  .milestone-slide-body > *,
+  .milestones-track-fill,
+  .milestone-dot {
+    transition: none;
+    transform: none;
+  }
+
+  .milestone-slide.is-active .milestone-photo {
+    animation: none;
     transform: none;
   }
 }

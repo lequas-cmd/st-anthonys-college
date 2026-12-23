@@ -19,7 +19,8 @@ export const messages = {
     },
     home: {
       eyebrow: 'Emdibir, Gurage Zone · Technical & Vocational College',
-      heroTitle: 'Building Skills. Creating Opportunities. Strengthening Communities.',
+      heroTitle: 'Building Skills Creating Opportunities',
+      heroTitleAccent: 'Strengthening Communities',
       heroText:
         'At St. Anthony\'s Technical and Vocational College, practical education opens opportunities for individuals to develop their skills, build confidence, and contribute to their communities.',
       ctaPrograms: 'Explore Vocational Programs',
@@ -27,6 +28,9 @@ export const messages = {
       heroBadge1: '10 Accredited Programs',
       heroBadge2: '70% Practical Workshop Training',
       heroBadge3: 'Supported by Catholic Church & CRS',
+      heroCampusTag: 'Main Campus',
+      heroCampusLocation: 'Emdibir, Gurage Zone',
+      heroAccreditedTag: 'TVET Accredited',
       partners: {
         eyebrow: 'Institutional Foundations',
         title: 'Supported by Institutional and Development Partners',
@@ -454,7 +458,7 @@ export const messages = {
         resources: 'መረጃዎች',
         contact: 'ያግኙን',
       },
-      topline: 'እምድብር፣ ጉራጌ ዞን፣ ኢትዮጵያ · የተረጋገጠ የቴክኒክና ሙያ ኮሌጅ',
+      topline: 'እምድብር፣ ጉራጌ ዞን፣ ኢትዮጵያ · የቴክኒክና ሙያ ኮሌጅ',
       portal: 'የፖርታል መግቢያ',
       searchPlaceholder: 'የትምህርት ክፍሎች፣ ዜና እና መረጃዎችን ይፈልጉ…',
       searchAction: 'ፈልግ',
@@ -462,14 +466,18 @@ export const messages = {
     },
     home: {
       eyebrow: 'እምድብር፣ ጉራጌ ዞን · የቴክኒክና ሙያ ኮሌጅ',
-      heroTitle: 'ሙያ መገንባት። ዕድሎችን መፍጠር። ማህበረሰብን ማጠናከር።',
+      heroTitle: 'ሙያ መገንባት ዕድሎችን መፍጠር',
+      heroTitleAccent: 'ማህበረሰብን ማጠናከር',
       heroText:
         'በቅዱስ እንጦንስ ቴክኒክና ሙያ ኮሌጅ ተግባራዊ ትምህርት ለግለሰቦች ችሎታቸውን እንዲያዳብሩ፣ በራስ መተማመንን እንዲገነቡ እና ለማህበረሰባቸው አስተዋፅዖ እንዲያበረክቱ ሰፊ ዕድል ይከፍታል።',
       ctaPrograms: 'የትምህርት ክፍሎችን ይመልከቱ',
       ctaApply: 'የምዝገባ እና የማመልከቻ ሂደት',
-      heroBadge1: '10 የተረጋገጡ የትምህርት ክፍሎች',
-      heroBadge2: '70% የተግባር ሥራ ቤት ስልጠና',
-      heroBadge3: 'በካቶሊክ ቤተክርስቲያን እና በCRS የሚደገፍ',
+      heroBadge1: '10 የትምህርት ክፍሎች',
+      heroBadge2: '70% የተግባር ስልጠና',
+      heroBadge3: 'በካቶሊክ ቤተክርስቲያን የሚደገፍ',
+      heroCampusTag: 'ዋና ካምፓስ',
+      heroCampusLocation: 'እምድብር፣ ጉራጌ ዞን',
+      heroAccreditedTag: 'እውቅና የተሰጠው የቴክኒክና ሞያ ኮሌጅ',
       partners: {
         eyebrow: 'ተቋማዊ መሠረት',
         title: 'በተቋማት እና በልማት አጋሮች የሚደገፍ',

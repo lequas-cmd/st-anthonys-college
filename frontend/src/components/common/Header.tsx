@@ -145,8 +145,12 @@ export function Header() {
       {/* Main header: sticky navigation bar */}
       <header className="site-header">
         <div className="header-main chrome-wrap">
-          <a href={getLocaleAwarePath('/', locale)} className="brand-link" aria-label="Saint Anthony's College Home">
-            <Brand />
+          <a
+            href={getLocaleAwarePath('/', locale)}
+            className="brand-link"
+            aria-label={locale === 'am' ? 'ቅዱስ እንጦንዮስ ቴክኒክና ሞያ ኮሌጅ' : "Saint Anthony's College Home"}
+          >
+            <Brand locale={locale} />
           </a>
 
           <div id={NAV_ID} ref={navAreaRef} className={`nav-area ${menuOpen ? 'nav-open' : ''}`}>

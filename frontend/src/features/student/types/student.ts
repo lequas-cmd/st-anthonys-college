@@ -1,0 +1,23 @@
+export type StudentProfile = {
+  id: number; student_number: string; first_name: string; middle_name?: string|null; last_name: string;
+  full_name?: string; photo_url?: string|null; program: string; program_code?: string|null;
+  department?: string|null; department_id?: number|null; level_number?: number|null; year_label?: string|null;
+  qualification_level?: string|null; duration_years?: number|null; class_group_id?: number|null;
+  enrollment_year?: number|null; status: string; email?: string|null; phone?: string|null;
+  date_of_birth?: string|null; gender?: string|null;
+}
+export type StudentTerm={id:number;name:string;academic_year:string;starts_on?:string|null;ends_on?:string|null;is_current:boolean}
+export type StudentClass={id:number;offering_id:number;course_code:string;course_title:string;section:string;teacher:string|null;starts_at:string;ends_at:string;room:string|null;status:string}
+export type StudentExam={id:number;assessment_title:string;assessment_type:string;max_score:number;course_code:string;course_title:string;section:string;exam_date:string;starts_at:string;ends_at:string;room:string|null;status:string}
+export type StudentAnnouncement={id:number;title:string;body:string;audience:string;published_at:string;scope:string;is_read:boolean}
+export type StudentLatestGrade={grade_id:number;course_code:string;course_title:string;semester_name:string;assessment_title:string;score:number;max_score:number;percent:number;letter_grade:string;graded_at:string|null}
+export type AttendanceByClass={offering_id:number;course_code:string;course_title:string;section:string;present:number;late:number;absent:number;excused:number;total_sessions:number;percentage:number|null;below_threshold:boolean}
+export type StudentHomeResponse={student:StudentProfile;term:StudentTerm|null;settings:{attendance_threshold:number;grading_scale:string;grading_source:string;max_gpa:number};totals:{courses:number;unread_announcements:number;upcoming_exams:number;today_classes:number};attendance:{percentage:number|null;present:number;late:number;absent:number;excused:number;total_sessions:number;threshold:number;below_threshold:boolean};gpa:{current_term:number|null;cumulative:number|null;courses_counted:number};today:{date:string|null;weekday:number|null;classes:StudentClass[]};next_exam:StudentExam|null;announcements:StudentAnnouncement[];latest_grades:StudentLatestGrade[];attendance_by_class:AttendanceByClass[]}
+export type StudentCourse={offering_id:number;course_id?:number;course_code:string;course_title:string;section:string;room?:string|null;teacher:string|null;credit_hours:number;semester_id:number;semester_name:string;academic_year:string;status?:string}
+export type StudentAssessment={grade_id:number;assessment_id:number;title:string;type:string;score:number;max_score:number;weight_percent:number;percent:number|null;letter_grade:string;due_date:string|null;graded_at:string|null}
+export type StudentCourseResult={offering_id:number;course_code:string;course_title:string;section:string;teacher:string|null;credit_hours:number;semester_id:number;semester_name:string;academic_year:string;weighted:boolean;percent:number|null;letter_grade:string|null;grade_point:number|null;is_pass:boolean|null;assessments:StudentAssessment[]}
+export type StudentGradesResponse={courses:StudentCourseResult[];grading:{scale_name:string;source:string;max_gpa:number};term:StudentTerm|null}
+export type StudentTimetableEntry={id:number;offering_id:number;course_code:string;course_title:string;section:string;teacher:string|null;weekday:number;weekday_label:string;starts_at:string;ends_at:string;room:string|null;status:string}
+export type AttendanceSessionRecord={course_code:string;course_title:string;section:string;session_date:string;topic:string|null;status:'present'|'absent'|'late'|'excused';recorded_at:string|null}
+export type StudentAttendanceResponse={threshold:number;overall:{present:number;late:number;absent:number;excused:number;total_sessions:number;percentage:number|null;below_threshold:boolean};by_class:AttendanceByClass[];sessions:AttendanceSessionRecord[]}
+export type StudentTranscript={student:{id:number;student_number:string;first_name:string;last_name:string;program:string;department:string|null};terms:Array<{id:number;name:string;academic_year:string;starts_on:string|null;ends_on:string|null;is_current:boolean;published_at:string;gpa:number|null;courses:Array<{course_code:string;course_title:string;section:string;credit_hours:number;percent:number|null;letter_grade:string|null;grade_point:number|null;is_pass:boolean;assessments:StudentAssessment[]}>}>;cumulative_gpa:number|null;cumulative_credits:number}

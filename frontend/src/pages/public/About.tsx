@@ -2,7 +2,8 @@ import React from 'react'
 import { ArrowRight, Award, CheckCircle2, HeartHandshake, ShieldCheck, Users, Wrench } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import { Layout, Eyebrow, PageIntro, SectionHeading } from '../../components/ui'
-import { photos, leadershipMembers } from '../../data/content'
+import HistoryMilestonesTimeline from '../../components/HistoryMilestonesTimeline'
+import { photos, leadershipMembers, historyMilestones } from '../../data/content'
 import { getLocaleAwarePath, getLocaleFromPathname } from '../../i18n/locale'
 import { messages } from '../../i18n/messages'
 import churchLogo from '../../assets/images/church-logo.png'
@@ -64,6 +65,9 @@ export default function About() {
             </div>
           </div>
         </section>
+
+        {/* 2b. History & Milestones Timeline */}
+        <HistoryMilestonesTimeline milestones={historyMilestones} />
 
         {/* 3. Mission and Vision */}
         <section className="section about-mission-section">

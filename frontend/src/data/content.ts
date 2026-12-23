@@ -540,3 +540,76 @@ export const impactMetrics = [
     detail: 'Deep institutional foundations serving Emdibir and beyond'
   }
 ];
+
+export type HistoryMilestone = {
+  year: string;
+  era: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  caption: string;
+};
+
+export const historyMilestones: HistoryMilestone[] = [
+  {
+    year: '1998',
+    era: 'Foundation',
+    title: 'Founding Vision in Emdibir',
+    description:
+      'Established in partnership with the Ethiopian Catholic Church to give young people in the Gurage Zone a practical pathway to dignified skilled work and community self-reliance.',
+    image: photos.hero,
+    alt: 'Archival view of Saint Anthony’s campus grounds in Emdibir',
+    caption: 'Early campus grounds in Emdibir, Gurage Zone (placeholder archival photo).',
+  },
+  {
+    year: '2004',
+    era: 'Growth',
+    title: 'Expansion of Core Trade Workshops',
+    description:
+      'Dedicated bays for automotive mechanics, metal fabrication, and electrical installation were constructed, shifting instruction toward supervised, hands-on workshop mastery.',
+    image: photos.workshop,
+    alt: 'Students and instructors working in the technical workshop bays',
+    caption: 'First dedicated metalwork and mechanical training bays (placeholder archival photo).',
+  },
+  {
+    year: '2010',
+    era: 'Partnership',
+    title: 'CRS Partnership & Equipment Modernization',
+    description:
+      'Expanded collaboration with Catholic Relief Services (CRS) introduced modern diagnostic tools, workshop safety equipment, and ongoing professional formation for instructors.',
+    image: photos.classroom,
+    alt: 'Technical theory and blueprint instruction in campus classrooms',
+    caption: 'Modernized classrooms and occupational safety standards (placeholder archival photo).',
+  },
+  {
+    year: '2015',
+    era: 'Accreditation',
+    title: 'National TVET Standards Alignment',
+    description:
+      'Programs were formally aligned with Ethiopian National TVET Occupational Standards across Levels I–IV, ensuring graduates earn nationally recognized competency credentials.',
+    image: photos.library,
+    alt: 'Students studying technical manuals and references in the college library',
+    caption: 'Academic resource center supporting Level I–IV assessments (placeholder archival photo).',
+  },
+  {
+    year: '2020',
+    era: 'Innovation',
+    title: 'Digital & Renewable Energy Programs',
+    description:
+      'Added computer science labs and solar energy installation training to prepare graduates for modern digital workflows and rural electrification projects.',
+    image: photos.newsProjects,
+    alt: 'Students collaborating on applied engineering and renewable energy projects',
+    caption: 'Applied solar and digital systems project work (placeholder archival photo).',
+  },
+  {
+    year: 'Present',
+    era: 'Today',
+    title: 'Ten Certified Departments Serving the Region',
+    description:
+      'Today, Saint Anthony’s welcomes learners from all backgrounds with a 70% practical workshop curriculum, sending skilled, ethical technicians into communities across Ethiopia.',
+    image: photos.students,
+    alt: 'Current cohort of technical and vocational students at Saint Anthony’s College',
+    caption: 'Current student cohort continuing the college’s mission (placeholder photo).',
+  },
+];

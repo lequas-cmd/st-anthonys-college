@@ -33,7 +33,7 @@ html.portal-scale-90 {
 .portal-topbar {
   background: var(--navy);
   color: rgba(255, 255, 255, 0.9);
-  padding-block: 0.6rem;
+  padding: 0.6rem 3.2rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   flex-shrink: 0;
   position: relative;
@@ -42,7 +42,6 @@ html.portal-scale-90 {
 
 .portal-topbar-inner {
   width: min(80rem, calc(100% - 2.5rem));
-  margin-inline: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -58,12 +57,11 @@ html.portal-scale-90 {
 }
 
 .portal-topbar-logo {
-  width: 2rem;
+  width: rem;
   height: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.12);
   border-radius: var(--r-sm);
   overflow: hidden;
   flex-shrink: 0;
@@ -147,16 +145,16 @@ html.portal-scale-90 {
   opacity: 0.28;
 }
 
-/* Gradient overlay — espresso bottom to transparent top */
+/* Gradient overlay — midnight celestial navy bottom to semi-transparent top */
 .portal-left-bg::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     160deg,
-    rgba(62, 39, 35, 0.55) 0%,
-    rgba(62, 39, 35, 0.75) 50%,
-    rgba(42, 26, 23, 0.95) 100%
+    rgba(20, 54, 86, 0.55) 0%,
+    rgba(20, 54, 86, 0.75) 50%,
+    rgba(11, 31, 51, 0.95) 100%
   );
 }
 
